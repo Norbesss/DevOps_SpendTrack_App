@@ -22,6 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: true
       - name: Validate published digest and target
         env:
@@ -30,6 +31,7 @@ jobs:
           DIGEST: ${{ inputs.digest }}
         run: |
           set -euo pipefail
+          [[ "$GITHUB_REF" == refs/heads/main ]] || { echo 'Promotion must start from main' >&2; exit 1; }
           [[ "$DIGEST" =~ ^sha256:[a-f0-9]{64}$ ]]
           [[ "$TARGET" == dev || "$TARGET" == prod ]]
           owner="${GITHUB_REPOSITORY_OWNER,,}"
@@ -37,6 +39,30 @@ jobs:
           docker manifest inspect "ghcr.io/$owner/spendtrack@$DIGEST" >/dev/null
           if [[ "$TARGET" == prod ]]; then
             grep -Fq "digest: \"$DIGEST\"" deploy/gitops/dev/values.yaml || { echo 'Digest is not approved in DEV desired state' >&2; exit 1; }
+            export OWNER="$owner"
+            python3 - <<'PY'
+          import datetime as dt, hashlib, json, os, pathlib, re, subprocess
+          proof = json.loads(pathlib.Path('evidence/gitops/dev-verification.json').read_text(encoding='utf-8'))
+          digest = os.environ['DIGEST']
+          image = f"ghcr.io/{os.environ['OWNER']}/spendtrack@{digest}"
+          assert proof['digest'] == digest and proof['runtime_image'] == image
+          assert proof['argocd_sync'] == 'Synced' and proof['argocd_health'] == 'Healthy'
+          assert proof['smoke_exit_code'] == 0 and proof['ready_replicas'] == proof['desired_replicas'] == 1
+          assert re.fullmatch(r'v\d+\.\d+\.\d+', proof['runtime_version'])
+          path = pathlib.Path('evidence/gitops/dev-smoke.log')
+          assert hashlib.sha256(path.read_bytes()).hexdigest() == proof['smoke_log_sha256']
+          verified = dt.datetime.fromisoformat(proof['verified_at_utc'].replace('Z', '+00:00'))
+          age = dt.datetime.now(dt.timezone.utc) - verified
+          assert dt.timedelta(0) <= age <= dt.timedelta(hours=48), 'DEV verification is stale'
+          revisions = proof['source_revisions']
+          assert len(revisions) == 2 and len(set(revisions)) == 1
+          for revision in revisions:
+              assert re.fullmatch(r'[a-f0-9]{40}', revision)
+              subprocess.run(['git', 'merge-base', '--is-ancestor', revision, 'HEAD'], check=True)
+              values = subprocess.check_output(['git', 'show', f'{revision}:deploy/gitops/dev/values.yaml'], text=True)
+              assert f'digest: "{digest}"' in values
+          print(f"Verified DEV deployment evidence for {digest} at {verified.isoformat()}")
+          PY
           fi
           export OWNER="$owner"
           python3 - <<'PY'
