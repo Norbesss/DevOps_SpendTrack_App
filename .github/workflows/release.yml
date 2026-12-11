@@ -1,0 +1,104 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+  publish:
+    needs: ci
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate release tag and source
+        run: |
+          [[ "$GITHUB_REF_NAME" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(git rev-parse 'HEAD')" = "$GITHUB_SHA"
+      - name: Build release image once
+        run: |
+          mkdir -p evidence/security
+          docker build --pull --build-arg SPENDTRACK_VERSION="$GITHUB_REF_NAME" --build-arg SPENDTRACK_COMMIT="$GITHUB_SHA" -t spendtrack:release .
+          echo "SPENDTRACK_VERSION=$GITHUB_REF_NAME" >> "$GITHUB_ENV"
+          docker image inspect spendtrack:release --format '{{.Id}}' > evidence/security/local-image-id.txt
+          docker tag spendtrack:release spendtrack:local
+      - name: Smoke exact image
+        run: |
+          bash scripts/init-local.sh
+          docker compose up -d --no-build
+          bash scripts/smoke-test.sh
+      - name: Cleanup test environment
+        if: always()
+        run: docker compose down
+      - name: Trivy JSON
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: spendtrack:release
+          format: json
+          output: evidence/security/trivy.json
+          exit-code: '0'
+      - name: CycloneDX SBOM
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: spendtrack:release
+          format: cyclonedx
+          output: evidence/security/sbom.cdx.json
+          exit-code: '0'
+      - name: Enforce vulnerability policy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: spendtrack:release
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+      - name: Publish to GHCR and record digest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          image="ghcr.io/$owner/spendtrack"
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker tag spendtrack:release "$image:$GITHUB_REF_NAME"
+          docker tag spendtrack:release "$image:$GITHUB_SHA"
+          docker push "$image:$GITHUB_REF_NAME"
+          docker push "$image:$GITHUB_SHA"
+          digest="$(docker buildx imagetools inspect "$image:$GITHUB_REF_NAME" --format '{{.Manifest.Digest}}')"
+          [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
+          sha_digest="$(docker buildx imagetools inspect "$image:$GITHUB_SHA" --format '{{.Manifest.Digest}}')"
+          test "$digest" = "$sha_digest"
+          printf 'tag=%s\ncommit=%s\nimage=%s@%s\n' "$GITHUB_REF_NAME" "$GITHUB_SHA" "$image" "$digest" > evidence/security/release-manifest.txt
+          cat evidence/security/release-manifest.txt
+          printf 'SpendTrack %s\n\nCommit: %s\nImage: %s@%s\n' "$GITHUB_REF_NAME" "$GITHUB_SHA" "$image" "$digest" > evidence/security/release-notes.txt
+          echo "PUBLISHED_IMAGE=$image@$digest" >> "$GITHUB_ENV"
+          docker pull "$image@$digest"
+      - name: Verify final registry artifact
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: ${{ env.PUBLISHED_IMAGE }}
+          severity: HIGH,CRITICAL
+          ignore-unfixed: true
+          exit-code: '1'
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" evidence/security/release-manifest.txt evidence/security/sbom.cdx.json evidence/security/trivy.json --title "$GITHUB_REF_NAME" --notes-file evidence/security/release-notes.txt
+      - name: Release evidence
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: release-evidence
+          path: evidence/security/
+          if-no-files-found: warn
