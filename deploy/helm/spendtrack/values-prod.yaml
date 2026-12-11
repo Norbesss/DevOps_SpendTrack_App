@@ -1,0 +1,6 @@
+environment: prod
+replicaCount: 2
+logLevel: Information
+resources:
+  requests: {cpu: 50m, memory: 128Mi}
+  limits: {cpu: 500m, memory: 512Mi}

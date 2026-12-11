@@ -1,0 +1,19 @@
+environment: dev
+replicaCount: 1
+image:
+  repository: spendtrack
+  tag: local
+  digest: ""
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+logLevel: Information
+db:
+  image: postgres:17.2-alpine
+  storage: 1Gi
+  storageClassName: ""
+resources:
+  requests: {cpu: 50m, memory: 128Mi}
+  limits: {cpu: 500m, memory: 512Mi}
+dbResources:
+  requests: {cpu: 50m, memory: 128Mi}
+  limits: {cpu: 500m, memory: 512Mi}

@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: spendtrack-db
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  serviceName: spendtrack-db
+  replicas: 1
+  selector:
+    matchLabels: {app: spendtrack-db}
+  template:
+    metadata:
+      labels: {app: spendtrack-db}
+    spec:
+      containers:
+        - name: postgres
+          image: {{ .Values.db.image | quote }}
+          ports: [{name: postgres, containerPort: 5432}]
+          env:
+            - {name: POSTGRES_DB, value: spendtrack}
+            - {name: POSTGRES_USER, value: spendtrack}
+            - name: POSTGRES_PASSWORD
+              valueFrom: {secretKeyRef: {name: spendtrack-db, key: password}}
+          volumeMounts: [{name: data, mountPath: /var/lib/postgresql/data}]
+          readinessProbe:
+            exec: {command: ["pg_isready", "-U", "spendtrack", "-d", "spendtrack"]}
+            periodSeconds: 5
+          resources:
+            {{- toYaml .Values.dbResources | nindent 12 }}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec:
+        accessModes: [ReadWriteOnce]
+        {{- if .Values.db.storageClassName }}
+        storageClassName: {{ .Values.db.storageClassName | quote }}
+        {{- end }}
+        resources:
+          requests: {storage: {{ .Values.db.storage | quote }}}
