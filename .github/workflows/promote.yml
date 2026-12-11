@@ -1,0 +1,67 @@
+name: Propose GitOps promotion
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Target environment
+        required: true
+        type: choice
+        options: [dev, prod]
+      digest:
+        description: Published sha256 image digest
+        required: true
+        type: string
+permissions:
+  contents: write
+  pull-requests: write
+  packages: read
+jobs:
+  propose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: true
+      - name: Validate published digest and target
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ inputs.target }}
+          DIGEST: ${{ inputs.digest }}
+        run: |
+          set -euo pipefail
+          [[ "$DIGEST" =~ ^sha256:[a-f0-9]{64}$ ]]
+          [[ "$TARGET" == dev || "$TARGET" == prod ]]
+          owner="${GITHUB_REPOSITORY_OWNER,,}"
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker manifest inspect "ghcr.io/$owner/spendtrack@$DIGEST" >/dev/null
+          if [[ "$TARGET" == prod ]]; then
+            grep -Fq "digest: \"$DIGEST\"" deploy/gitops/dev/values.yaml || { echo 'Digest is not approved in DEV desired state' >&2; exit 1; }
+          fi
+          export OWNER="$owner"
+          python3 - <<'PY'
+          import os, pathlib, re
+          path = pathlib.Path('deploy/gitops') / os.environ['TARGET'] / 'values.yaml'
+          text = path.read_text()
+          text, count = re.subn(r'(?m)^  repository: .*$', '  repository: ghcr.io/' + os.environ['OWNER'] + '/spendtrack', text)
+          assert count == 1
+          text, count = re.subn(r'(?m)^  digest: .*$', '  digest: "' + os.environ['DIGEST'] + '"', text)
+          assert count == 1
+          path.write_text(text)
+          PY
+      - name: Open promotion pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TARGET: ${{ inputs.target }}
+          DIGEST: ${{ inputs.digest }}
+        run: |
+          set -euo pipefail
+          branch="promote-$TARGET-${DIGEST:7:12}-${GITHUB_RUN_ID}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -b "$branch"
+          git add "deploy/gitops/$TARGET/values.yaml"
+          if git diff --cached --quiet; then echo 'No desired-state change' >&2; exit 1; fi
+          git commit -m "gitops: propose $TARGET digest ${DIGEST:7:12}"
+          git push origin "$branch"
+          gh pr create --base main --head "$branch" --title "Promote SpendTrack to $TARGET" --body "Published image digest: $DIGEST. Review CI and DEV smoke evidence before merging."

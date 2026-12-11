@@ -1,0 +1,4 @@
+image:
+  repository: ghcr.io/norbesss/spendtrack
+  tag: v1.0.0
+  digest: ""

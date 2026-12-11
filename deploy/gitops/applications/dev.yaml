@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: spendtrack-dev
+  namespace: argocd
+spec:
+  project: default
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: spendtrack-dev
+  sources:
+    - repoURL: https://github.com/Norbesss/DevOps_SpendTrack_App.git
+      targetRevision: main
+      path: deploy/helm/spendtrack
+      helm:
+        valueFiles:
+          - values-dev.yaml
+          - $values/deploy/gitops/dev/values.yaml
+    - repoURL: https://github.com/Norbesss/DevOps_SpendTrack_App.git
+      targetRevision: main
+      ref: values
+  syncPolicy:
+    automated:
+      prune: false
+      selfHeal: true
+    syncOptions: [CreateNamespace=false]
