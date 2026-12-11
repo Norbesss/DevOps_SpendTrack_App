@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SpendTrack.Api/SpendTrack.Api.csproj" />
+    <Project Path="src/SpendTrack.Application/SpendTrack.Application.csproj" />
+    <Project Path="src/SpendTrack.Domain/SpendTrack.Domain.csproj" />
+    <Project Path="src/SpendTrack.Infrastructure/SpendTrack.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SpendTrack.IntegrationTests/SpendTrack.IntegrationTests.csproj" />
+    <Project Path="tests/SpendTrack.UnitTests/SpendTrack.UnitTests.csproj" />
+  </Folder>
+</Solution>

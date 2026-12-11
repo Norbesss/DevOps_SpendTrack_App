@@ -1,0 +1,3 @@
+external_id,date,type,amount,category,description
+sample-bad-01,2026-12-01,Expense,100,Food,Valid first row
+sample-bad-02,2026-12-02,Expense,-1,Food,Invalid amount

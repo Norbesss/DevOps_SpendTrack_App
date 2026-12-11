@@ -1,0 +1,4 @@
+external_id,date,type,amount,category,description
+sample-01,2026-12-01,Income,100000,Salary,Synthetic salary
+sample-02,2026-12-02,Expense,15000,Food,"Synthetic lunch, coffee"
+sample-03,2026-12-03,Expense,5000,Food,Synthetic dinner
