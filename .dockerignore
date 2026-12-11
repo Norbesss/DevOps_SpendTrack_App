@@ -1,0 +1,11 @@
+.git
+.env
+**/bin
+**/obj
+tests
+docs
+evidence
+infra
+deploy
+monitoring
+samples

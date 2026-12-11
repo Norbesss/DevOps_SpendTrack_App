@@ -1,0 +1,17 @@
+{
+  "id": null,
+  "uid": "spendtrack-overview",
+  "title": "SpendTrack overview",
+  "timezone": "utc",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "15s",
+  "panels": [
+    {"id":1,"type":"timeseries","title":"Request rate","gridPos":{"h":8,"w":12,"x":0,"y":0},"targets":[{"expr":"sum by (route) (rate(http_requests_total{route=~\"/api/.*\"}[5m]))","legendFormat":"{{route}}"}]},
+    {"id":2,"type":"timeseries","title":"Server error ratio","gridPos":{"h":8,"w":12,"x":12,"y":0},"targets":[{"expr":"sum(rate(http_requests_total{route=~\"/api/.*\",status=~\"5..\"}[5m])) / sum(rate(http_requests_total{route=~\"/api/.*\"}[5m]))","legendFormat":"5xx / all API"}]},
+    {"id":3,"type":"timeseries","title":"HTTP p95 seconds","gridPos":{"h":8,"w":12,"x":0,"y":8},"targets":[{"expr":"histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{route=~\"/api/.*\"}[5m])))","legendFormat":"p95"}]},
+    {"id":4,"type":"timeseries","title":"Import outcomes","gridPos":{"h":8,"w":12,"x":12,"y":8},"targets":[{"expr":"sum by (outcome) (rate(spendtrack_imports_total[5m]))","legendFormat":"{{outcome}}"}]},
+    {"id":5,"type":"timeseries","title":"Import p95 seconds","gridPos":{"h":8,"w":12,"x":0,"y":16},"targets":[{"expr":"histogram_quantile(0.95, sum by (le) (rate(spendtrack_import_duration_seconds_bucket[5m])))","legendFormat":"p95"}]},
+    {"id":6,"type":"timeseries","title":"Readiness and scrape","gridPos":{"h":8,"w":12,"x":12,"y":16},"targets":[{"expr":"spendtrack_readiness","legendFormat":"ready"},{"expr":"up{job=\"spendtrack\"}","legendFormat":"scrape up"}]}
+  ]
+}

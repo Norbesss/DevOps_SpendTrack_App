@@ -1,0 +1,74 @@
+services:
+  db:
+    image: postgres:17.2-alpine
+    environment:
+      POSTGRES_DB: spendtrack
+      POSTGRES_USER: spendtrack
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?run scripts/init-local.sh}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U spendtrack -d spendtrack"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    networks: [backend]
+  migrate:
+    build: .
+    image: spendtrack:local
+    command: ["--migrate"]
+    environment:
+      ConnectionStrings__SpendTrack: Host=db;Database=spendtrack;Username=spendtrack;Password=${DB_PASSWORD:?run scripts/init-local.sh};Timeout=5;Command Timeout=10
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [backend]
+    restart: "no"
+  api:
+    image: spendtrack:local
+    pull_policy: never
+    environment:
+      ConnectionStrings__SpendTrack: Host=db;Database=spendtrack;Username=spendtrack;Password=${DB_PASSWORD:?run scripts/init-local.sh};Timeout=5;Command Timeout=10
+      SPENDTRACK_VERSION: ${SPENDTRACK_VERSION:-local}
+    ports:
+      - "127.0.0.1:${API_PORT:-8080}:8080"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8080/readyz"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    networks: [backend]
+  prometheus:
+    image: prom/prometheus:v3.0.1
+    profiles: [monitoring]
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus"]
+    volumes:
+      - ./monitoring/prometheus:/etc/prometheus:ro
+    ports:
+      - "127.0.0.1:9090:9090"
+    networks: [backend, monitoring]
+    depends_on:
+      api:
+        condition: service_healthy
+  grafana:
+    image: grafana/grafana:11.4.0
+    profiles: [monitoring]
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?run scripts/init-local.sh}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./monitoring/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks: [monitoring]
+    depends_on: [prometheus]
+volumes:
+  db-data:
+networks:
+  backend:
+  monitoring:

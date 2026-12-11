@@ -1,0 +1,10 @@
+groups:
+  - name: spendtrack
+    rules:
+      - alert: SpendTrackDependencyNotReady
+        expr: spendtrack_readiness == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: SpendTrack readiness has been false for two minutes
