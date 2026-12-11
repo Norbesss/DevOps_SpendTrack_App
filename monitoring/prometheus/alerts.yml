@@ -8,3 +8,10 @@ groups:
           severity: warning
         annotations:
           summary: SpendTrack readiness has been false for two minutes
+      - alert: SpendTrackScrapeDown
+        expr: up{job="spendtrack"} == 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: SpendTrack metrics scrape has failed for two minutes
