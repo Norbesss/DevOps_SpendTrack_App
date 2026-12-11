@@ -1,0 +1,1 @@
+﻿utc=2026-12-11T09:41:26Z context=kind-spendtrack dev_marker_in_prod_http=404 prod_marker_in_dev_http=404 secrets_distinct=True pvcs_distinct=True dev_environment=dev prod_environment=prod prod_ready_replicas=2 dev_version={"version":"dev","commit":"unknown"} prod_version={"version":"dev","commit":"unknown"}

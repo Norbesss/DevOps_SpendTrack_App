@@ -1,0 +1,11 @@
+﻿{
+    "utc":  "2026-12-11T00:58:51.0722068Z",
+    "archiveImageId":  "sha256:9b90c64aa1189a1d9f667292bf1c14a4c9b7e3da073958c2418e17b5502ce88f",
+    "localImageId":  "sha256:9b90c64aa1189a1d9f667292bf1c14a4c9b7e3da073958c2418e17b5502ce88f",
+    "runningApiImageId":  "sha256:9b90c64aa1189a1d9f667292bf1c14a4c9b7e3da073958c2418e17b5502ce88f",
+    "runningMatchesScanned":  true,
+    "imageArchiveSha256":  "c178ff0618244ec042dff7a47717a17bbc690c1a0f99fc5101908a76b9c95c29",
+    "trivyHighCriticalFixableFindings":  0,
+    "sbomSpec":  "1.6",
+    "sbomComponents":  32
+}

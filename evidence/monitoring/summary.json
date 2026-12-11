@@ -1,0 +1,9 @@
+﻿{
+    "utc":  "2026-12-11T00:38:10.2468739Z",
+    "targetHealth":  "up",
+    "targetUrl":  "http://api:8080/metrics",
+    "importSeries":  3,
+    "dashboardUid":  "spendtrack-overview",
+    "datasourceName":  "Prometheus",
+    "ruleGroupCount":  1
+}

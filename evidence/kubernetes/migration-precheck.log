@@ -1,0 +1,6 @@
+﻿utc=2026-12-11T09:45:54Z context=kind-spendtrack dev:
+NAME                                READY   STATUS      RESTARTS   AGE     IP           NODE                       NOMINATED NODE   READINESS GATES
+spendtrack-migrate-e227c466-4k5h6   0/1     Completed   2          9m10s   10.244.0.6   spendtrack-control-plane   <none>           <none>
+prod:
+NAME                                READY   STATUS      RESTARTS   AGE     IP            NODE                       NOMINATED NODE   READINESS GATES
+spendtrack-migrate-8eaa72d1-tqjbd   0/1     Completed   2          6m33s   10.244.0.10   spendtrack-control-plane   <none>           <none>

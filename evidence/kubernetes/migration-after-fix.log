@@ -1,0 +1,26 @@
+﻿utc=2026-12-11T09:47:10Z context=kind-spendtrack
+namespace=spendtrack-dev
+NAME                                    READY   STATUS      RESTARTS   AGE
+pod/spendtrack-api-8678f77749-2hr7d     1/1     Running     0          10m
+pod/spendtrack-db-0                     1/1     Running     0          10m
+pod/spendtrack-migrate-5b89f9ae-x9xtg   0/1     Completed   0          43s
+
+NAME                                    STATUS     COMPLETIONS   DURATION   AGE
+job.batch/spendtrack-migrate-5b89f9ae   Complete   1/1           9s         43s
+
+NAME                                         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/data-spendtrack-db-0   Bound    pvc-5680f1e1-017d-46d4-b91d-2f1c565d70ee   1Gi        RWO            standard       <unset>                 10m
+job_pod=spendtrack-migrate-5b89f9ae-x9xtg restart=0 init_exit=0 phase=Succeeded
+namespace=spendtrack-prod
+NAME                                    READY   STATUS      RESTARTS   AGE
+pod/spendtrack-api-8bbfddf97-h9b6q      1/1     Running     0          7m50s
+pod/spendtrack-api-8bbfddf97-ltwtg      1/1     Running     0          7m50s
+pod/spendtrack-db-0                     1/1     Running     0          7m50s
+pod/spendtrack-migrate-582a237f-jwwsx   0/1     Completed   0          21s
+
+NAME                                    STATUS     COMPLETIONS   DURATION   AGE
+job.batch/spendtrack-migrate-582a237f   Complete   1/1           6s         21s
+
+NAME                                         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/data-spendtrack-db-0   Bound    pvc-56f6dcd1-9d7f-44cb-a463-07ba72610df7   1Gi        RWO            standard       <unset>                 7m50s
+job_pod=spendtrack-migrate-582a237f-jwwsx restart=0 init_exit=0 phase=Succeeded

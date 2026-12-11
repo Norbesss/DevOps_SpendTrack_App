@@ -1,0 +1,55 @@
+﻿utc=2026-12-11T09:33:22Z
+context=kind-spendtrack
+kind=kind v0.33.0 go1.26.7 windows/amd64
+tofu=OpenTofu v1.10.3
+node=node/spendtrack-control-plane
+namespaces:
+NAME              STATUS   AGE   PART-OF      ENVIRONMENT
+spendtrack-dev    Active   15s   spendtrack   dev
+spendtrack-prod   Active   15s   spendtrack   prod
+dev quota:
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  creationTimestamp: "2026-12-11T09:33:08Z"
+  name: spendtrack-quota
+  namespace: spendtrack-dev
+  resourceVersion: "555"
+  uid: 984ab167-444f-4d36-bfad-ec2543365256
+spec:
+  hard:
+    pods: "10"
+    requests.cpu: 500m
+    requests.memory: 768Mi
+status:
+  hard:
+    pods: "10"
+    requests.cpu: 500m
+    requests.memory: 768Mi
+  used:
+    pods: "0"
+    requests.cpu: "0"
+    requests.memory: "0"
+prod quota:
+apiVersion: v1
+kind: ResourceQuota
+metadata:
+  creationTimestamp: "2026-12-11T09:33:08Z"
+  name: spendtrack-quota
+  namespace: spendtrack-prod
+  resourceVersion: "554"
+  uid: d5f5a9bd-e235-43cb-88b5-d3d510072ad4
+spec:
+  hard:
+    pods: "15"
+    requests.cpu: 1500m
+    requests.memory: 2Gi
+status:
+  hard:
+    pods: "15"
+    requests.cpu: 1500m
+    requests.memory: 2Gi
+  used:
+    pods: "0"
+    requests.cpu: "0"
+    requests.memory: "0"

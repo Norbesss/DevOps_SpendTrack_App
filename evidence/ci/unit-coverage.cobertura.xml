@@ -1,0 +1,438 @@
+<?xml version="1.0" encoding="utf-8"?>
+<coverage line-rate="0.7903" branch-rate="0.84" version="1.9" timestamp="1796950640" lines-covered="49" lines-valid="62" branches-covered="42" branches-valid="50">
+  <sources>
+    <source>C:\Users\Gamer\source\repos\DevOps Project\src\</source>
+  </sources>
+  <packages>
+    <package name="SpendTrack.Application" line-rate="0.9512" branch-rate="0.84" complexity="52">
+      <classes>
+        <class name="SpendTrack.Application.CsvRow" filename="SpendTrack.Application\Rules.cs" line-rate="1" branch-rate="1" complexity="1">
+          <methods>
+            <method name="get_Line" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="7" hits="20" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="7" hits="20" branch="False" />
+          </lines>
+        </class>
+        <class name="SpendTrack.Application.CsvError" filename="SpendTrack.Application\Rules.cs" line-rate="1" branch-rate="1" complexity="1">
+          <methods>
+            <method name="get_Line" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="8" hits="17" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="8" hits="17" branch="False" />
+          </lines>
+        </class>
+        <class name="SpendTrack.Application.Rules" filename="SpendTrack.Application\Rules.cs" line-rate="1" branch-rate="0.9" complexity="20">
+          <methods>
+            <method name="ValidMoney" signature="(System.Decimal)" line-rate="1" branch-rate="1" complexity="4">
+              <lines>
+                <line number="12" hits="9" branch="True" condition-coverage="100% (4/4)">
+                  <conditions>
+                    <condition number="11" type="jump" coverage="100%" />
+                    <condition number="33" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+              </lines>
+            </method>
+            <method name="ValidName" signature="(System.String)" line-rate="1" branch-rate="0.5" complexity="2">
+              <lines>
+                <line number="13" hits="2" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="6" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+              </lines>
+            </method>
+            <method name="ValidDescription" signature="(System.String)" line-rate="1" branch-rate="0.5" complexity="2">
+              <lines>
+                <line number="14" hits="2" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="1" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+              </lines>
+            </method>
+            <method name="Same" signature="(SpendTrack.Application.CsvRow,SpendTrack.Domain.Transaction)" line-rate="1" branch-rate="1" complexity="8">
+              <lines>
+                <line number="15" hits="3" branch="True" condition-coverage="100% (8/8)">
+                  <conditions>
+                    <condition number="17" type="jump" coverage="100%" />
+                    <condition number="31" type="jump" coverage="100%" />
+                    <condition number="50" type="jump" coverage="100%" />
+                    <condition number="74" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+              </lines>
+            </method>
+            <method name="Month" signature="(System.String)" line-rate="1" branch-rate="1" complexity="4">
+              <lines>
+                <line number="17" hits="4" branch="False" />
+                <line number="18" hits="4" branch="True" condition-coverage="100% (4/4)">
+                  <conditions>
+                    <condition number="30" type="jump" coverage="100%" />
+                    <condition number="49" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="19" hits="3" branch="False" />
+                <line number="20" hits="1" branch="False" />
+                <line number="21" hits="1" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="12" hits="9" branch="True" condition-coverage="100% (4/4)">
+              <conditions>
+                <condition number="11" type="jump" coverage="100%" />
+                <condition number="33" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="13" hits="2" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="6" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="14" hits="2" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="1" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="15" hits="3" branch="True" condition-coverage="100% (8/8)">
+              <conditions>
+                <condition number="17" type="jump" coverage="100%" />
+                <condition number="31" type="jump" coverage="100%" />
+                <condition number="50" type="jump" coverage="100%" />
+                <condition number="74" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="17" hits="4" branch="False" />
+            <line number="18" hits="4" branch="True" condition-coverage="100% (4/4)">
+              <conditions>
+                <condition number="30" type="jump" coverage="100%" />
+                <condition number="49" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="19" hits="3" branch="False" />
+            <line number="20" hits="1" branch="False" />
+            <line number="21" hits="1" branch="False" />
+          </lines>
+        </class>
+        <class name="SpendTrack.Application.CsvParser" filename="SpendTrack.Application\Rules.cs" line-rate="0.9333" branch-rate="0.8" complexity="30">
+          <methods>
+            <method name="Parse" signature="(System.String)" line-rate="0.9333" branch-rate="0.8" complexity="30">
+              <lines>
+                <line number="27" hits="7" branch="False" />
+                <line number="28" hits="7" branch="False" />
+                <line number="29" hits="7" branch="False" />
+                <line number="30" hits="7" branch="False" />
+                <line number="31" hits="7" branch="False" />
+                <line number="32" hits="7" branch="False" />
+                <line number="34" hits="21" branch="False" />
+                <line number="35" hits="0" branch="False" />
+                <line number="36" hits="7" branch="True" condition-coverage="75% (3/4)">
+                  <conditions>
+                    <condition number="150" type="jump" coverage="50%" />
+                    <condition number="279" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="37" hits="1" branch="False" />
+                <line number="38" hits="6" branch="False" />
+                <line number="39" hits="13" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="858" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="40" hits="7" branch="False" />
+                <line number="41" hits="7" branch="False" />
+                <line number="42" hits="7" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="369" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="44" hits="21" branch="False" />
+                <line number="45" hits="0" branch="False" />
+                <line number="46" hits="10" branch="True" condition-coverage="75% (3/4)">
+                  <conditions>
+                    <condition number="437" type="jump" coverage="50%" />
+                    <condition number="456" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="47" hits="18" branch="False" />
+                <line number="48" hits="18" branch="False" />
+                <line number="49" hits="9" branch="True" condition-coverage="100% (4/4)">
+                  <conditions>
+                    <condition number="526" type="jump" coverage="100%" />
+                    <condition number="546" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="50" hits="8" branch="True" condition-coverage="100% (2/2)">
+                  <conditions>
+                    <condition number="600" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="51" hits="7" branch="True" condition-coverage="100% (4/4)">
+                  <conditions>
+                    <condition number="637" type="jump" coverage="100%" />
+                    <condition number="656" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="52" hits="6" branch="True" condition-coverage="75% (3/4)">
+                  <conditions>
+                    <condition number="699" type="jump" coverage="50%" />
+                    <condition number="718" type="jump" coverage="100%" />
+                  </conditions>
+                </line>
+                <line number="53" hits="2" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="756" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="54" hits="2" branch="True" condition-coverage="50% (1/2)">
+                  <conditions>
+                    <condition number="794" type="jump" coverage="50%" />
+                  </conditions>
+                </line>
+                <line number="55" hits="2" branch="False" />
+                <line number="56" hits="2" branch="False" />
+                <line number="57" hits="6" branch="False" />
+                <line number="58" hits="7" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="27" hits="7" branch="False" />
+            <line number="28" hits="7" branch="False" />
+            <line number="29" hits="7" branch="False" />
+            <line number="30" hits="7" branch="False" />
+            <line number="31" hits="7" branch="False" />
+            <line number="32" hits="7" branch="False" />
+            <line number="34" hits="21" branch="False" />
+            <line number="35" hits="0" branch="False" />
+            <line number="36" hits="7" branch="True" condition-coverage="75% (3/4)">
+              <conditions>
+                <condition number="150" type="jump" coverage="50%" />
+                <condition number="279" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="37" hits="1" branch="False" />
+            <line number="38" hits="6" branch="False" />
+            <line number="39" hits="13" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="858" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="40" hits="7" branch="False" />
+            <line number="41" hits="7" branch="False" />
+            <line number="42" hits="7" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="369" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="44" hits="21" branch="False" />
+            <line number="45" hits="0" branch="False" />
+            <line number="46" hits="10" branch="True" condition-coverage="75% (3/4)">
+              <conditions>
+                <condition number="437" type="jump" coverage="50%" />
+                <condition number="456" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="47" hits="18" branch="False" />
+            <line number="48" hits="18" branch="False" />
+            <line number="49" hits="9" branch="True" condition-coverage="100% (4/4)">
+              <conditions>
+                <condition number="526" type="jump" coverage="100%" />
+                <condition number="546" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="50" hits="8" branch="True" condition-coverage="100% (2/2)">
+              <conditions>
+                <condition number="600" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="51" hits="7" branch="True" condition-coverage="100% (4/4)">
+              <conditions>
+                <condition number="637" type="jump" coverage="100%" />
+                <condition number="656" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="52" hits="6" branch="True" condition-coverage="75% (3/4)">
+              <conditions>
+                <condition number="699" type="jump" coverage="50%" />
+                <condition number="718" type="jump" coverage="100%" />
+              </conditions>
+            </line>
+            <line number="53" hits="2" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="756" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="54" hits="2" branch="True" condition-coverage="50% (1/2)">
+              <conditions>
+                <condition number="794" type="jump" coverage="50%" />
+              </conditions>
+            </line>
+            <line number="55" hits="2" branch="False" />
+            <line number="56" hits="2" branch="False" />
+            <line number="57" hits="6" branch="False" />
+            <line number="58" hits="7" branch="False" />
+          </lines>
+        </class>
+      </classes>
+    </package>
+    <package name="SpendTrack.Domain" line-rate="0.47609999999999997" branch-rate="1" complexity="21">
+      <classes>
+        <class name="SpendTrack.Domain.Category" filename="SpendTrack.Domain\Models.cs" line-rate="0.75" branch-rate="1" complexity="4">
+          <methods>
+            <method name="get_Id" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="7" hits="2" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Name" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="8" hits="3" branch="False" />
+              </lines>
+            </method>
+            <method name="get_MonthlyLimit" signature="()" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="9" hits="0" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Transactions" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="10" hits="1" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="7" hits="2" branch="False" />
+            <line number="8" hits="3" branch="False" />
+            <line number="9" hits="0" branch="False" />
+            <line number="10" hits="1" branch="False" />
+          </lines>
+        </class>
+        <class name="SpendTrack.Domain.Transaction" filename="SpendTrack.Domain\Models.cs" line-rate="0.6363" branch-rate="1" complexity="11">
+          <methods>
+            <method name="get_Id" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="15" hits="1" branch="False" />
+              </lines>
+            </method>
+            <method name="get_CategoryId" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="16" hits="1" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Category" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="17" hits="4" branch="False" />
+              </lines>
+            </method>
+            <method name="get_ImportBatchId" signature="()" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="18" hits="0" branch="False" />
+              </lines>
+            </method>
+            <method name="get_ImportBatch" signature="()" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="19" hits="0" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Amount" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="20" hits="5" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Type" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="21" hits="5" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Date" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="22" hits="5" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Description" signature="()" line-rate="1" branch-rate="1" complexity="1">
+              <lines>
+                <line number="23" hits="3" branch="False" />
+              </lines>
+            </method>
+            <method name="get_ExternalId" signature="()" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="24" hits="0" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Source" signature="()" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="25" hits="0" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="15" hits="1" branch="False" />
+            <line number="16" hits="1" branch="False" />
+            <line number="17" hits="4" branch="False" />
+            <line number="18" hits="0" branch="False" />
+            <line number="19" hits="0" branch="False" />
+            <line number="20" hits="5" branch="False" />
+            <line number="21" hits="5" branch="False" />
+            <line number="22" hits="5" branch="False" />
+            <line number="23" hits="3" branch="False" />
+            <line number="24" hits="0" branch="False" />
+            <line number="25" hits="0" branch="False" />
+          </lines>
+        </class>
+        <class name="SpendTrack.Domain.ImportBatch" filename="SpendTrack.Domain\Models.cs" line-rate="0" branch-rate="1" complexity="6">
+          <methods>
+            <method name="get_Id" signature="()" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="30" hits="0" branch="False" />
+              </lines>
+            </method>
+            <method name="get_FileHash" signature="()" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="31" hits="0" branch="False" />
+              </lines>
+            </method>
+            <method name="get_Status" signature="()" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="32" hits="0" branch="False" />
+              </lines>
+            </method>
+            <method name="get_ImportedCount" signature="()" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="33" hits="0" branch="False" />
+              </lines>
+            </method>
+            <method name="get_DuplicateCount" signature="()" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="34" hits="0" branch="False" />
+              </lines>
+            </method>
+            <method name="get_CreatedAt" signature="()" line-rate="0" branch-rate="1" complexity="1">
+              <lines>
+                <line number="35" hits="0" branch="False" />
+              </lines>
+            </method>
+          </methods>
+          <lines>
+            <line number="30" hits="0" branch="False" />
+            <line number="31" hits="0" branch="False" />
+            <line number="32" hits="0" branch="False" />
+            <line number="33" hits="0" branch="False" />
+            <line number="34" hits="0" branch="False" />
+            <line number="35" hits="0" branch="False" />
+          </lines>
+        </class>
+      </classes>
+    </package>
+  </packages>
+</coverage>

@@ -1,0 +1,24 @@
+﻿utc=2026-12-11T09:41:44Z context=kind-spendtrack dev rollout:
+deployment "spendtrack-api" successfully rolled out
+prod rollout:
+deployment "spendtrack-api" successfully rolled out
+prod resources:
+NAME                             READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/spendtrack-api   2/2     2            2           2m24s
+
+NAME                             READY   AGE
+statefulset.apps/spendtrack-db   1/1     2m24s
+
+NAME                                    STATUS     COMPLETIONS   DURATION   AGE
+job.batch/spendtrack-migrate-8eaa72d1   Complete   1/1           36s        2m24s
+
+NAME                     TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)    AGE
+service/spendtrack-api   ClusterIP   10.96.115.199   <none>        8080/TCP   2m24s
+service/spendtrack-db    ClusterIP   None            <none>        5432/TCP   2m24s
+
+NAME                                         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/data-spendtrack-db-0   Bound    pvc-56f6dcd1-9d7f-44cb-a463-07ba72610df7   1Gi        RWO            standard       <unset>                 2m24s
+pod=spendtrack-api-8bbfddf97-h9b6q phase=Running ready=True imageID=docker.io/library/import-2026-12-11@sha256:f2a350c3fd5fcf4fca7e5a69e7b8a6db361e321bc44cf092934c5750212542bd
+pod=spendtrack-api-8bbfddf97-ltwtg phase=Running ready=True imageID=docker.io/library/import-2026-12-11@sha256:f2a350c3fd5fcf4fca7e5a69e7b8a6db361e321bc44cf092934c5750212542bd
+pod=spendtrack-db-0 phase=Running ready=True imageID=docker.io/library/import-2026-12-11@sha256:c10abfb5504bf9e5c0a63eefca4447390f460ded93cc146fe3c540fb133d0126
+pod=spendtrack-migrate-8eaa72d1-tqjbd phase=Succeeded ready=False imageID=docker.io/library/import-2026-12-11@sha256:f2a350c3fd5fcf4fca7e5a69e7b8a6db361e321bc44cf092934c5750212542bd

@@ -1,0 +1,73 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="54a29448-d84e-4cfe-86c9-91787c1073e7" name="Gamer@DESKTOP-SICQLDJ 2026-12-11 01:22:04" runUser="DESKTOP-SICQLDJ\CodexSandboxOffline" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-11T01:22:04.9474929+01:00" queuing="2026-12-11T01:22:04.9474933+01:00" start="2026-12-11T01:22:02.9485294+01:00" finish="2026-12-11T01:22:06.1403472+01:00" />
+  <TestSettings name="default" id="70504a21-b25e-4390-a11c-80773429e630">
+    <Deployment runDeploymentRoot="Gamer_DESKTOP-SICQLDJ_2026-12-11_01_22_04" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="132da74c-9bdc-41fc-a671-d3663a5262c4" testId="c11efd2f-1b4f-1b60-99e8-16cb06a1b2d6" testName="SpendTrack.IntegrationTests.ApiNoDbTests.OpenApi_lists_business_routes" computerName="DESKTOP-SICQLDJ" duration="00:00:00.5774470" startTime="2026-12-11T01:22:03.7168000+01:00" endTime="2026-12-11T01:22:04.3036999+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="132da74c-9bdc-41fc-a671-d3663a5262c4" />
+    <UnitTestResult executionId="5c2cf6a7-2ef6-4778-8296-4d5f0a19e444" testId="53e6b6d0-2640-0dc2-3568-4356df671c88" testName="SpendTrack.IntegrationTests.ApiNoDbTests.Liveness_does_not_depend_on_database" computerName="DESKTOP-SICQLDJ" duration="00:00:00.0522758" startTime="2026-12-11T01:22:04.3138078+01:00" endTime="2026-12-11T01:22:04.3583010+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5c2cf6a7-2ef6-4778-8296-4d5f0a19e444" />
+    <UnitTestResult executionId="ed882bfd-50b9-44c6-90f9-f0391141bb39" testId="b7d5067b-fb08-90ee-eee3-a103a0279fa9" testName="SpendTrack.IntegrationTests.ApiNoDbTests.Readiness_is_503_without_database" computerName="DESKTOP-SICQLDJ" duration="00:00:01.6538187" startTime="2026-12-11T01:22:04.3590129+01:00" endTime="2026-12-11T01:22:06.0126568+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ed882bfd-50b9-44c6-90f9-f0391141bb39" />
+    <UnitTestResult executionId="bc273e4d-dbc5-4468-a5bc-2cd3cfe6a675" testId="b579fe7f-a568-3796-104e-825d818a6008" testName="SpendTrack.IntegrationTests.ApiNoDbTests.Version_and_metrics_have_machine_readable_content" computerName="DESKTOP-SICQLDJ" duration="00:00:00.0586106" startTime="2026-12-11T01:22:06.0130879+01:00" endTime="2026-12-11T01:22:06.0717002+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bc273e4d-dbc5-4468-a5bc-2cd3cfe6a675" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="SpendTrack.IntegrationTests.ApiNoDbTests.Version_and_metrics_have_machine_readable_content" storage="c:\users\gamer\source\repos\devops project\tests\spendtrack.integrationtests\bin\debug\net10.0\spendtrack.integrationtests.dll" id="b579fe7f-a568-3796-104e-825d818a6008">
+      <Execution id="bc273e4d-dbc5-4468-a5bc-2cd3cfe6a675" />
+      <TestMethod codeBase="C:\Users\Gamer\source\repos\DevOps Project\tests\SpendTrack.IntegrationTests\bin\Debug\net10.0\SpendTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="SpendTrack.IntegrationTests.ApiNoDbTests" name="Version_and_metrics_have_machine_readable_content" />
+    </UnitTest>
+    <UnitTest name="SpendTrack.IntegrationTests.ApiNoDbTests.Readiness_is_503_without_database" storage="c:\users\gamer\source\repos\devops project\tests\spendtrack.integrationtests\bin\debug\net10.0\spendtrack.integrationtests.dll" id="b7d5067b-fb08-90ee-eee3-a103a0279fa9">
+      <Execution id="ed882bfd-50b9-44c6-90f9-f0391141bb39" />
+      <TestMethod codeBase="C:\Users\Gamer\source\repos\DevOps Project\tests\SpendTrack.IntegrationTests\bin\Debug\net10.0\SpendTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="SpendTrack.IntegrationTests.ApiNoDbTests" name="Readiness_is_503_without_database" />
+    </UnitTest>
+    <UnitTest name="SpendTrack.IntegrationTests.ApiNoDbTests.OpenApi_lists_business_routes" storage="c:\users\gamer\source\repos\devops project\tests\spendtrack.integrationtests\bin\debug\net10.0\spendtrack.integrationtests.dll" id="c11efd2f-1b4f-1b60-99e8-16cb06a1b2d6">
+      <Execution id="132da74c-9bdc-41fc-a671-d3663a5262c4" />
+      <TestMethod codeBase="C:\Users\Gamer\source\repos\DevOps Project\tests\SpendTrack.IntegrationTests\bin\Debug\net10.0\SpendTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="SpendTrack.IntegrationTests.ApiNoDbTests" name="OpenApi_lists_business_routes" />
+    </UnitTest>
+    <UnitTest name="SpendTrack.IntegrationTests.ApiNoDbTests.Liveness_does_not_depend_on_database" storage="c:\users\gamer\source\repos\devops project\tests\spendtrack.integrationtests\bin\debug\net10.0\spendtrack.integrationtests.dll" id="53e6b6d0-2640-0dc2-3568-4356df671c88">
+      <Execution id="5c2cf6a7-2ef6-4778-8296-4d5f0a19e444" />
+      <TestMethod codeBase="C:\Users\Gamer\source\repos\DevOps Project\tests\SpendTrack.IntegrationTests\bin\Debug\net10.0\SpendTrack.IntegrationTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="SpendTrack.IntegrationTests.ApiNoDbTests" name="Liveness_does_not_depend_on_database" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="c11efd2f-1b4f-1b60-99e8-16cb06a1b2d6" executionId="132da74c-9bdc-41fc-a671-d3663a5262c4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="53e6b6d0-2640-0dc2-3568-4356df671c88" executionId="5c2cf6a7-2ef6-4778-8296-4d5f0a19e444" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b7d5067b-fb08-90ee-eee3-a103a0279fa9" executionId="ed882bfd-50b9-44c6-90f9-f0391141bb39" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b579fe7f-a568-3796-104e-825d818a6008" executionId="bc273e4d-dbc5-4468-a5bc-2cd3cfe6a675" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="4" executed="4" passed="4" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.09]   Discovering: SpendTrack.IntegrationTests&#xD;
+[xUnit.net 00:00:00.13]   Discovered:  SpendTrack.IntegrationTests&#xD;
+[xUnit.net 00:00:00.15]   Starting:    SpendTrack.IntegrationTests&#xD;
+{"EventId":0,"LogLevel":"Information","Category":"Microsoft.Hosting.Lifetime","Message":"Application started. Press Ctrl\u002BC to shut down.","State":{"{OriginalFormat}":"Application started. Press Ctrl\u002BC to shut down."}}&#xD;
+{"EventId":0,"LogLevel":"Information","Category":"Microsoft.Hosting.Lifetime","Message":"Hosting environment: Development","State":{"EnvName":"Development","{OriginalFormat}":"Hosting environment: {EnvName}"}}&#xD;
+{"EventId":0,"LogLevel":"Information","Category":"Microsoft.Hosting.Lifetime","Message":"Content root path: C:\\Users\\Gamer\\source\\repos\\DevOps Project\\src\\SpendTrack.Api","State":{"ContentRoot":"C:\\Users\\Gamer\\source\\repos\\DevOps Project\\src\\SpendTrack.Api","{OriginalFormat}":"Content root path: {ContentRoot}"}}&#xD;
+{"EventId":0,"LogLevel":"Information","Category":"SpendTrack.Api","Message":"request route=/openapi/{documentName}.json method=GET status=200 duration_ms=164 request_id=0HNQN3J43V9N8","State":{"Route":"/openapi/{documentName}.json","Method":"GET","Status":200,"Duration":164,"RequestId":"0HNQN3J43V9N8","{OriginalFormat}":"request route={Route} method={Method} status={Status} duration_ms={Duration} request_id={RequestId}"}}&#xD;
+{"EventId":0,"LogLevel":"Information","Category":"Microsoft.Hosting.Lifetime","Message":"Application is shutting down...","State":{"{OriginalFormat}":"Application is shutting down..."}}&#xD;
+{"EventId":0,"LogLevel":"Information","Category":"Microsoft.Hosting.Lifetime","Message":"Application started. Press Ctrl\u002BC to shut down.","State":{"{OriginalFormat}":"Application started. Press Ctrl\u002BC to shut down."}}&#xD;
+{"EventId":0,"LogLevel":"Information","Category":"Microsoft.Hosting.Lifetime","Message":"Hosting environment: Development","State":{"EnvName":"Development","{OriginalFormat}":"Hosting environment: {EnvName}"}}&#xD;
+{"EventId":0,"LogLevel":"Information","Category":"Microsoft.Hosting.Lifetime","Message":"Content root path: C:\\Users\\Gamer\\source\\repos\\DevOps Project\\src\\SpendTrack.Api","State":{"ContentRoot":"C:\\Users\\Gamer\\source\\repos\\DevOps Project\\src\\SpendTrack.Api","{OriginalFormat}":"Content root path: {ContentRoot}"}}&#xD;
+{"EventId":0,"LogLevel":"Information","Category":"SpendTrack.Api","Message":"request route=/healthz method=GET status=200 duration_ms=4 request_id=0HNQN3J43V9N9","State":{"Route":"/healthz","Method":"GET","Status":200,"Duration":4,"RequestId":"0HNQN3J43V9N9","{OriginalFormat}":"request route={Route} method={Method} status={Status} duration_ms={Duration} request_id={RequestId}"}}&#xD;
+{"EventId":0,"LogLevel":"Information","Category":"Microsoft.Hosting.Lifetime","Message":"Application is shutting down...","State":{"{OriginalFormat}":"Application is shutting down..."}}&#xD;
+{"EventId":0,"LogLevel":"Information","Category":"Microsoft.Hosting.Lifetime","Message":"Application started. Press Ctrl\u002BC to shut down.","State":{"{OriginalFormat}":"Application started. Press Ctrl\u002BC to shut down."}}&#xD;
+{"EventId":0,"LogLevel":"Information","Category":"Microsoft.Hosting.Lifetime","Message":"Hosting environment: Development","State":{"EnvName":"Development","{OriginalFormat}":"Hosting environment: {EnvName}"}}&#xD;
+{"EventId":0,"LogLevel":"Information","Category":"Microsoft.Hosting.Lifetime","Message":"Content root path: C:\\Users\\Gamer\\source\\repos\\DevOps Project\\src\\SpendTrack.Api","State":{"ContentRoot":"C:\\Users\\Gamer\\source\\repos\\DevOps Project\\src\\SpendTrack.Api","{OriginalFormat}":"Content root path: {ContentRoot}"}}&#xD;
+{"EventId":0,"LogLevel":"Information","Category":"SpendTrack.Api","Message":"request route=/readyz method=GET status=503 duration_ms=1629 request_id=0HNQN3J43V9NA","State":{"Route":"/readyz","Method":"GET","Status":503,"Duration":1629,"RequestId":"0HNQN3J43V9NA","{OriginalFormat}":"request route={Route} method={Method} status={Status} duration_ms={Duration} request_id={RequestId}"}}&#xD;
+{"EventId":0,"LogLevel":"Information","Category":"Microsoft.Hosting.Lifetime","Message":"Application is shutting down...","State":{"{OriginalFormat}":"Application is shutting down..."}}&#xD;
+{"EventId":0,"LogLevel":"Information","Category":"Microsoft.Hosting.Lifetime","Message":"Application started. Press Ctrl\u002BC to shut down.","State":{"{OriginalFormat}":"Application started. Press Ctrl\u002BC to shut down."}}&#xD;
+{"EventId":0,"LogLevel":"Information","Category":"Microsoft.Hosting.Lifetime","Message":"Hosting environment: Development","State":{"EnvName":"Development","{OriginalFormat}":"Hosting environment: {EnvName}"}}&#xD;
+{"EventId":0,"LogLevel":"Information","Category":"Microsoft.Hosting.Lifetime","Message":"Content root path: C:\\Users\\Gamer\\source\\repos\\DevOps Project\\src\\SpendTrack.Api","State":{"ContentRoot":"C:\\Users\\Gamer\\source\\repos\\DevOps Project\\src\\SpendTrack.Api","{OriginalFormat}":"Content root path: {ContentRoot}"}}&#xD;
+{"EventId":0,"LogLevel":"Information","Category":"SpendTrack.Api","Message":"request route=/version method=GET status=200 duration_ms=3 request_id=0HNQN3J43V9NB","State":{"Route":"/version","Method":"GET","Status":200,"Duration":3,"RequestId":"0HNQN3J43V9NB","{OriginalFormat}":"request route={Route} method={Method} status={Status} duration_ms={Duration} request_id={RequestId}"}}&#xD;
+{"EventId":0,"LogLevel":"Information","Category":"SpendTrack.Api","Message":"request route=/metrics method=GET status=200 duration_ms=5 request_id=0HNQN3J43V9NC","State":{"Route":"/metrics","Method":"GET","Status":200,"Duration":5,"RequestId":"0HNQN3J43V9NC","{OriginalFormat}":"request route={Route} method={Method} status={Status} duration_ms={Duration} request_id={RequestId}"}}&#xD;
+{"EventId":0,"LogLevel":"Information","Category":"Microsoft.Hosting.Lifetime","Message":"Application is shutting down...","State":{"{OriginalFormat}":"Application is shutting down..."}}&#xD;
+[xUnit.net 00:00:02.54]   Finished:    SpendTrack.IntegrationTests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

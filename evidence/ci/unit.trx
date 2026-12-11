@@ -1,0 +1,145 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="6dec6b43-983e-4b05-a542-316d154eb01a" name="Gamer@DESKTOP-SICQLDJ 2026-12-11 01:57:20" runUser="DESKTOP-SICQLDJ\CodexSandboxOffline" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-11T01:57:20.2346972+01:00" queuing="2026-12-11T01:57:20.2346975+01:00" start="2026-12-11T01:57:18.2152607+01:00" finish="2026-12-11T01:57:20.7191663+01:00" />
+  <TestSettings name="default" id="7b578943-c19c-4d52-841f-9dbcd3b7b18c">
+    <Deployment runDeploymentRoot="Gamer_DESKTOP-SICQLDJ_2026-12-11_01_57_20" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="df3193f5-2d60-4a05-8b40-cd554ef396d3" testId="779cfa8b-0170-8704-c677-004a96c37361" testName="SpendTrack.UnitTests.RulesTests.Csv_reports_row_and_error(row: &quot;A,2026-12-01,Expense,1,Food&quot;, code: &quot;field_count&quot;)" computerName="DESKTOP-SICQLDJ" duration="00:00:00.0000601" startTime="2026-12-11T01:57:20.1846480+01:00" endTime="2026-12-11T01:57:20.1847021+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="df3193f5-2d60-4a05-8b40-cd554ef396d3" />
+    <UnitTestResult executionId="08273488-1d67-4cb2-9d1e-19071ef03ade" testId="04756f31-d73b-d55f-7cc5-085a866bd7f8" testName="SpendTrack.UnitTests.RulesTests.Money_rule(value: -1, expected: False)" computerName="DESKTOP-SICQLDJ" duration="00:00:00.0000070" startTime="2026-12-11T01:57:20.1484651+01:00" endTime="2026-12-11T01:57:20.1485146+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="08273488-1d67-4cb2-9d1e-19071ef03ade" />
+    <UnitTestResult executionId="5a995b85-1949-46c9-a69a-dd944316866a" testId="c4dadd56-dd63-f929-603d-326cf18a5f02" testName="SpendTrack.UnitTests.RulesTests.Duplicate_identity_compares_all_business_fields" computerName="DESKTOP-SICQLDJ" duration="00:00:00.0023511" startTime="2026-12-11T01:57:20.2082465+01:00" endTime="2026-12-11T01:57:20.2082966+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5a995b85-1949-46c9-a69a-dd944316866a" />
+    <UnitTestResult executionId="23e7927f-1023-46ec-95d1-bb5d83489a5d" testId="7e0e1d3e-df2a-5f32-e8df-e64e52be69b5" testName="SpendTrack.UnitTests.RulesTests.Money_rule(value: 0, expected: False)" computerName="DESKTOP-SICQLDJ" duration="00:00:00.0002112" startTime="2026-12-11T01:57:20.1472511+01:00" endTime="2026-12-11T01:57:20.1473404+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="23e7927f-1023-46ec-95d1-bb5d83489a5d" />
+    <UnitTestResult executionId="c03a4a40-6f00-4945-8313-3fe7565737ad" testId="47fece51-957b-836e-f9b1-93d0589f4c44" testName="SpendTrack.UnitTests.RulesTests.Csv_rejects_wrong_header" computerName="DESKTOP-SICQLDJ" duration="00:00:00.0001518" startTime="2026-12-11T01:57:20.2056874+01:00" endTime="2026-12-11T01:57:20.2057371+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c03a4a40-6f00-4945-8313-3fe7565737ad" />
+    <UnitTestResult executionId="bac2b09d-51dd-4f9b-8cae-dd72322fecd1" testId="97349e51-4aa2-7b1c-daab-8ce7b49c5682" testName="SpendTrack.UnitTests.RulesTests.Money_rule(value: 1,001, expected: False)" computerName="DESKTOP-SICQLDJ" duration="00:00:00.0000123" startTime="2026-12-11T01:57:20.1499837+01:00" endTime="2026-12-11T01:57:20.1500408+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bac2b09d-51dd-4f9b-8cae-dd72322fecd1" />
+    <UnitTestResult executionId="f51a37ff-22cf-4d28-8ff9-16dd165dff2a" testId="ebd355cd-73bc-83bc-91d5-149a86661ca6" testName="SpendTrack.UnitTests.RulesTests.Money_rule(value: 1000000000000, expected: False)" computerName="DESKTOP-SICQLDJ" duration="00:00:00.0980108" startTime="2026-12-11T01:57:20.0533422+01:00" endTime="2026-12-11T01:57:20.1335578+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f51a37ff-22cf-4d28-8ff9-16dd165dff2a" />
+    <UnitTestResult executionId="d2ad0fc0-2ef2-4c54-8fa8-b878793e7b55" testId="5b7942c3-b802-09ee-2b2a-e4109e9b8706" testName="SpendTrack.UnitTests.RulesTests.Csv_reports_row_and_error(row: &quot;,2026-12-01,Expense,1,Food,x&quot;, code: &quot;external_id&quot;)" computerName="DESKTOP-SICQLDJ" duration="00:00:00.0000477" startTime="2026-12-11T01:57:20.2051142+01:00" endTime="2026-12-11T01:57:20.2051663+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d2ad0fc0-2ef2-4c54-8fa8-b878793e7b55" />
+    <UnitTestResult executionId="cc0d471b-5988-4012-bd7c-5cb91c5bfddb" testId="f1e94621-a365-549a-d374-afe7a99318a8" testName="SpendTrack.UnitTests.RulesTests.Csv_handles_quoted_comma_and_newline" computerName="DESKTOP-SICQLDJ" duration="00:00:00.0012183" startTime="2026-12-11T01:57:20.2062183+01:00" endTime="2026-12-11T01:57:20.2062684+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cc0d471b-5988-4012-bd7c-5cb91c5bfddb" />
+    <UnitTestResult executionId="01b2008b-8576-4511-bb7c-e81b97e1a59b" testId="6b780fc6-f368-6e3a-6fa9-24abb21c1805" testName="SpendTrack.UnitTests.RulesTests.Month_rejects_bad_input(value: &quot;2026-1&quot;)" computerName="DESKTOP-SICQLDJ" duration="00:00:00.0001370" startTime="2026-12-11T01:57:20.2072265+01:00" endTime="2026-12-11T01:57:20.2072767+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="01b2008b-8576-4511-bb7c-e81b97e1a59b" />
+    <UnitTestResult executionId="90a814d2-b1a6-4031-9b79-5a414338562d" testId="f36b0cd5-ee07-3d7d-37ec-ed7030c04a10" testName="SpendTrack.UnitTests.RulesTests.Month_uses_exclusive_upper_boundary" computerName="DESKTOP-SICQLDJ" duration="00:00:00.0019349" startTime="2026-12-11T01:57:20.2089027+01:00" endTime="2026-12-11T01:57:20.2089566+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="90a814d2-b1a6-4031-9b79-5a414338562d" />
+    <UnitTestResult executionId="fc6af381-6326-4e23-9e40-d80f508b5802" testId="37258992-60b8-81e9-aac2-947e3ae28561" testName="SpendTrack.UnitTests.RulesTests.Csv_reports_row_and_error(row: &quot;A,2026-12-01,Other,1,Food,x&quot;, code: &quot;type&quot;)" computerName="DESKTOP-SICQLDJ" duration="00:00:00.0000546" startTime="2026-12-11T01:57:20.2045143+01:00" endTime="2026-12-11T01:57:20.2045793+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="fc6af381-6326-4e23-9e40-d80f508b5802" />
+    <UnitTestResult executionId="7a9f1ce7-0e49-447f-b8b4-27b518e6f808" testId="ec611a0f-ee39-5f7c-8df6-b360bd47193c" testName="SpendTrack.UnitTests.RulesTests.Month_rejects_bad_input(value: &quot;2026-13&quot;)" computerName="DESKTOP-SICQLDJ" duration="00:00:00.0007069" startTime="2026-12-11T01:57:20.2067422+01:00" endTime="2026-12-11T01:57:20.2067916+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7a9f1ce7-0e49-447f-b8b4-27b518e6f808" />
+    <UnitTestResult executionId="f00a53d6-ab74-4af5-ba9b-0a8625c38a20" testId="0d9626bc-8bff-21ee-6929-d9591af8cd33" testName="SpendTrack.UnitTests.RulesTests.Csv_reports_row_and_error(row: &quot;A,2026-12-01,Expense,0,Food,x&quot;, code: &quot;amount&quot;)" computerName="DESKTOP-SICQLDJ" duration="00:00:00.0008024" startTime="2026-12-11T01:57:20.1838987+01:00" endTime="2026-12-11T01:57:20.1841465+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f00a53d6-ab74-4af5-ba9b-0a8625c38a20" />
+    <UnitTestResult executionId="23e507d7-92c7-42e2-a2ac-74e771149ccd" testId="f05d1e1d-03f5-839e-2aea-64394a691e7f" testName="SpendTrack.UnitTests.RulesTests.Money_rule(value: 1,01, expected: True)" computerName="DESKTOP-SICQLDJ" duration="00:00:00.0000468" startTime="2026-12-11T01:57:20.1489821+01:00" endTime="2026-12-11T01:57:20.1490300+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="23e507d7-92c7-42e2-a2ac-74e771149ccd" />
+    <UnitTestResult executionId="56de8e4d-29cd-41f7-a17d-827198a72222" testId="2313c2de-fa51-501c-b1b7-2a10ec87aba9" testName="SpendTrack.UnitTests.RulesTests.Csv_reports_row_and_error(row: &quot;A,2026-13-01,Expense,1,Food,x&quot;, code: &quot;date&quot;)" computerName="DESKTOP-SICQLDJ" duration="00:00:00.0489000" startTime="2026-12-11T01:57:20.1514218+01:00" endTime="2026-12-11T01:57:20.1833147+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="56de8e4d-29cd-41f7-a17d-827198a72222" />
+    <UnitTestResult executionId="59f9f13e-cb1b-48c3-b6c3-9cbaa62cd25f" testId="07613ecd-b661-b0e4-d44e-8427e8ff773c" testName="SpendTrack.UnitTests.RulesTests.Month_rejects_bad_input(value: &quot;garbage&quot;)" computerName="DESKTOP-SICQLDJ" duration="00:00:00.0000124" startTime="2026-12-11T01:57:20.2077189+01:00" endTime="2026-12-11T01:57:20.2077677+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="59f9f13e-cb1b-48c3-b6c3-9cbaa62cd25f" />
+    <UnitTestResult executionId="e7a57b22-e010-49f6-9f3c-794168df4124" testId="5d24efa3-c212-3d37-1ad8-ee55146ceee5" testName="SpendTrack.UnitTests.RulesTests.Money_rule(value: 1, expected: True)" computerName="DESKTOP-SICQLDJ" duration="00:00:00.0000045" startTime="2026-12-11T01:57:20.1494865+01:00" endTime="2026-12-11T01:57:20.1495330+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e7a57b22-e010-49f6-9f3c-794168df4124" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="SpendTrack.UnitTests.RulesTests.Month_rejects_bad_input(value: &quot;2026-13&quot;)" storage="c:\users\gamer\source\repos\devops project\tests\spendtrack.unittests\bin\debug\net10.0\spendtrack.unittests.dll" id="ec611a0f-ee39-5f7c-8df6-b360bd47193c">
+      <Execution id="7a9f1ce7-0e49-447f-b8b4-27b518e6f808" />
+      <TestMethod codeBase="C:\Users\Gamer\source\repos\DevOps Project\tests\SpendTrack.UnitTests\bin\Debug\net10.0\SpendTrack.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="SpendTrack.UnitTests.RulesTests" name="Month_rejects_bad_input" />
+    </UnitTest>
+    <UnitTest name="SpendTrack.UnitTests.RulesTests.Csv_rejects_wrong_header" storage="c:\users\gamer\source\repos\devops project\tests\spendtrack.unittests\bin\debug\net10.0\spendtrack.unittests.dll" id="47fece51-957b-836e-f9b1-93d0589f4c44">
+      <Execution id="c03a4a40-6f00-4945-8313-3fe7565737ad" />
+      <TestMethod codeBase="C:\Users\Gamer\source\repos\DevOps Project\tests\SpendTrack.UnitTests\bin\Debug\net10.0\SpendTrack.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="SpendTrack.UnitTests.RulesTests" name="Csv_rejects_wrong_header" />
+    </UnitTest>
+    <UnitTest name="SpendTrack.UnitTests.RulesTests.Csv_reports_row_and_error(row: &quot;A,2026-12-01,Expense,0,Food,x&quot;, code: &quot;amount&quot;)" storage="c:\users\gamer\source\repos\devops project\tests\spendtrack.unittests\bin\debug\net10.0\spendtrack.unittests.dll" id="0d9626bc-8bff-21ee-6929-d9591af8cd33">
+      <Execution id="f00a53d6-ab74-4af5-ba9b-0a8625c38a20" />
+      <TestMethod codeBase="C:\Users\Gamer\source\repos\DevOps Project\tests\SpendTrack.UnitTests\bin\Debug\net10.0\SpendTrack.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="SpendTrack.UnitTests.RulesTests" name="Csv_reports_row_and_error" />
+    </UnitTest>
+    <UnitTest name="SpendTrack.UnitTests.RulesTests.Money_rule(value: -1, expected: False)" storage="c:\users\gamer\source\repos\devops project\tests\spendtrack.unittests\bin\debug\net10.0\spendtrack.unittests.dll" id="04756f31-d73b-d55f-7cc5-085a866bd7f8">
+      <Execution id="08273488-1d67-4cb2-9d1e-19071ef03ade" />
+      <TestMethod codeBase="C:\Users\Gamer\source\repos\DevOps Project\tests\SpendTrack.UnitTests\bin\Debug\net10.0\SpendTrack.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="SpendTrack.UnitTests.RulesTests" name="Money_rule" />
+    </UnitTest>
+    <UnitTest name="SpendTrack.UnitTests.RulesTests.Month_rejects_bad_input(value: &quot;2026-1&quot;)" storage="c:\users\gamer\source\repos\devops project\tests\spendtrack.unittests\bin\debug\net10.0\spendtrack.unittests.dll" id="6b780fc6-f368-6e3a-6fa9-24abb21c1805">
+      <Execution id="01b2008b-8576-4511-bb7c-e81b97e1a59b" />
+      <TestMethod codeBase="C:\Users\Gamer\source\repos\DevOps Project\tests\SpendTrack.UnitTests\bin\Debug\net10.0\SpendTrack.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="SpendTrack.UnitTests.RulesTests" name="Month_rejects_bad_input" />
+    </UnitTest>
+    <UnitTest name="SpendTrack.UnitTests.RulesTests.Csv_reports_row_and_error(row: &quot;A,2026-12-01,Other,1,Food,x&quot;, code: &quot;type&quot;)" storage="c:\users\gamer\source\repos\devops project\tests\spendtrack.unittests\bin\debug\net10.0\spendtrack.unittests.dll" id="37258992-60b8-81e9-aac2-947e3ae28561">
+      <Execution id="fc6af381-6326-4e23-9e40-d80f508b5802" />
+      <TestMethod codeBase="C:\Users\Gamer\source\repos\DevOps Project\tests\SpendTrack.UnitTests\bin\Debug\net10.0\SpendTrack.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="SpendTrack.UnitTests.RulesTests" name="Csv_reports_row_and_error" />
+    </UnitTest>
+    <UnitTest name="SpendTrack.UnitTests.RulesTests.Month_uses_exclusive_upper_boundary" storage="c:\users\gamer\source\repos\devops project\tests\spendtrack.unittests\bin\debug\net10.0\spendtrack.unittests.dll" id="f36b0cd5-ee07-3d7d-37ec-ed7030c04a10">
+      <Execution id="90a814d2-b1a6-4031-9b79-5a414338562d" />
+      <TestMethod codeBase="C:\Users\Gamer\source\repos\DevOps Project\tests\SpendTrack.UnitTests\bin\Debug\net10.0\SpendTrack.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="SpendTrack.UnitTests.RulesTests" name="Month_uses_exclusive_upper_boundary" />
+    </UnitTest>
+    <UnitTest name="SpendTrack.UnitTests.RulesTests.Money_rule(value: 1, expected: True)" storage="c:\users\gamer\source\repos\devops project\tests\spendtrack.unittests\bin\debug\net10.0\spendtrack.unittests.dll" id="5d24efa3-c212-3d37-1ad8-ee55146ceee5">
+      <Execution id="e7a57b22-e010-49f6-9f3c-794168df4124" />
+      <TestMethod codeBase="C:\Users\Gamer\source\repos\DevOps Project\tests\SpendTrack.UnitTests\bin\Debug\net10.0\SpendTrack.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="SpendTrack.UnitTests.RulesTests" name="Money_rule" />
+    </UnitTest>
+    <UnitTest name="SpendTrack.UnitTests.RulesTests.Csv_handles_quoted_comma_and_newline" storage="c:\users\gamer\source\repos\devops project\tests\spendtrack.unittests\bin\debug\net10.0\spendtrack.unittests.dll" id="f1e94621-a365-549a-d374-afe7a99318a8">
+      <Execution id="cc0d471b-5988-4012-bd7c-5cb91c5bfddb" />
+      <TestMethod codeBase="C:\Users\Gamer\source\repos\DevOps Project\tests\SpendTrack.UnitTests\bin\Debug\net10.0\SpendTrack.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="SpendTrack.UnitTests.RulesTests" name="Csv_handles_quoted_comma_and_newline" />
+    </UnitTest>
+    <UnitTest name="SpendTrack.UnitTests.RulesTests.Csv_reports_row_and_error(row: &quot;A,2026-12-01,Expense,1,Food&quot;, code: &quot;field_count&quot;)" storage="c:\users\gamer\source\repos\devops project\tests\spendtrack.unittests\bin\debug\net10.0\spendtrack.unittests.dll" id="779cfa8b-0170-8704-c677-004a96c37361">
+      <Execution id="df3193f5-2d60-4a05-8b40-cd554ef396d3" />
+      <TestMethod codeBase="C:\Users\Gamer\source\repos\DevOps Project\tests\SpendTrack.UnitTests\bin\Debug\net10.0\SpendTrack.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="SpendTrack.UnitTests.RulesTests" name="Csv_reports_row_and_error" />
+    </UnitTest>
+    <UnitTest name="SpendTrack.UnitTests.RulesTests.Csv_reports_row_and_error(row: &quot;A,2026-13-01,Expense,1,Food,x&quot;, code: &quot;date&quot;)" storage="c:\users\gamer\source\repos\devops project\tests\spendtrack.unittests\bin\debug\net10.0\spendtrack.unittests.dll" id="2313c2de-fa51-501c-b1b7-2a10ec87aba9">
+      <Execution id="56de8e4d-29cd-41f7-a17d-827198a72222" />
+      <TestMethod codeBase="C:\Users\Gamer\source\repos\DevOps Project\tests\SpendTrack.UnitTests\bin\Debug\net10.0\SpendTrack.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="SpendTrack.UnitTests.RulesTests" name="Csv_reports_row_and_error" />
+    </UnitTest>
+    <UnitTest name="SpendTrack.UnitTests.RulesTests.Money_rule(value: 1000000000000, expected: False)" storage="c:\users\gamer\source\repos\devops project\tests\spendtrack.unittests\bin\debug\net10.0\spendtrack.unittests.dll" id="ebd355cd-73bc-83bc-91d5-149a86661ca6">
+      <Execution id="f51a37ff-22cf-4d28-8ff9-16dd165dff2a" />
+      <TestMethod codeBase="C:\Users\Gamer\source\repos\DevOps Project\tests\SpendTrack.UnitTests\bin\Debug\net10.0\SpendTrack.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="SpendTrack.UnitTests.RulesTests" name="Money_rule" />
+    </UnitTest>
+    <UnitTest name="SpendTrack.UnitTests.RulesTests.Month_rejects_bad_input(value: &quot;garbage&quot;)" storage="c:\users\gamer\source\repos\devops project\tests\spendtrack.unittests\bin\debug\net10.0\spendtrack.unittests.dll" id="07613ecd-b661-b0e4-d44e-8427e8ff773c">
+      <Execution id="59f9f13e-cb1b-48c3-b6c3-9cbaa62cd25f" />
+      <TestMethod codeBase="C:\Users\Gamer\source\repos\DevOps Project\tests\SpendTrack.UnitTests\bin\Debug\net10.0\SpendTrack.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="SpendTrack.UnitTests.RulesTests" name="Month_rejects_bad_input" />
+    </UnitTest>
+    <UnitTest name="SpendTrack.UnitTests.RulesTests.Duplicate_identity_compares_all_business_fields" storage="c:\users\gamer\source\repos\devops project\tests\spendtrack.unittests\bin\debug\net10.0\spendtrack.unittests.dll" id="c4dadd56-dd63-f929-603d-326cf18a5f02">
+      <Execution id="5a995b85-1949-46c9-a69a-dd944316866a" />
+      <TestMethod codeBase="C:\Users\Gamer\source\repos\DevOps Project\tests\SpendTrack.UnitTests\bin\Debug\net10.0\SpendTrack.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="SpendTrack.UnitTests.RulesTests" name="Duplicate_identity_compares_all_business_fields" />
+    </UnitTest>
+    <UnitTest name="SpendTrack.UnitTests.RulesTests.Csv_reports_row_and_error(row: &quot;,2026-12-01,Expense,1,Food,x&quot;, code: &quot;external_id&quot;)" storage="c:\users\gamer\source\repos\devops project\tests\spendtrack.unittests\bin\debug\net10.0\spendtrack.unittests.dll" id="5b7942c3-b802-09ee-2b2a-e4109e9b8706">
+      <Execution id="d2ad0fc0-2ef2-4c54-8fa8-b878793e7b55" />
+      <TestMethod codeBase="C:\Users\Gamer\source\repos\DevOps Project\tests\SpendTrack.UnitTests\bin\Debug\net10.0\SpendTrack.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="SpendTrack.UnitTests.RulesTests" name="Csv_reports_row_and_error" />
+    </UnitTest>
+    <UnitTest name="SpendTrack.UnitTests.RulesTests.Money_rule(value: 1,001, expected: False)" storage="c:\users\gamer\source\repos\devops project\tests\spendtrack.unittests\bin\debug\net10.0\spendtrack.unittests.dll" id="97349e51-4aa2-7b1c-daab-8ce7b49c5682">
+      <Execution id="bac2b09d-51dd-4f9b-8cae-dd72322fecd1" />
+      <TestMethod codeBase="C:\Users\Gamer\source\repos\DevOps Project\tests\SpendTrack.UnitTests\bin\Debug\net10.0\SpendTrack.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="SpendTrack.UnitTests.RulesTests" name="Money_rule" />
+    </UnitTest>
+    <UnitTest name="SpendTrack.UnitTests.RulesTests.Money_rule(value: 1,01, expected: True)" storage="c:\users\gamer\source\repos\devops project\tests\spendtrack.unittests\bin\debug\net10.0\spendtrack.unittests.dll" id="f05d1e1d-03f5-839e-2aea-64394a691e7f">
+      <Execution id="23e507d7-92c7-42e2-a2ac-74e771149ccd" />
+      <TestMethod codeBase="C:\Users\Gamer\source\repos\DevOps Project\tests\SpendTrack.UnitTests\bin\Debug\net10.0\SpendTrack.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="SpendTrack.UnitTests.RulesTests" name="Money_rule" />
+    </UnitTest>
+    <UnitTest name="SpendTrack.UnitTests.RulesTests.Money_rule(value: 0, expected: False)" storage="c:\users\gamer\source\repos\devops project\tests\spendtrack.unittests\bin\debug\net10.0\spendtrack.unittests.dll" id="7e0e1d3e-df2a-5f32-e8df-e64e52be69b5">
+      <Execution id="23e7927f-1023-46ec-95d1-bb5d83489a5d" />
+      <TestMethod codeBase="C:\Users\Gamer\source\repos\DevOps Project\tests\SpendTrack.UnitTests\bin\Debug\net10.0\SpendTrack.UnitTests.dll" adapterTypeName="executor://xunit/VsTestRunner3/netcore/" className="SpendTrack.UnitTests.RulesTests" name="Money_rule" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="779cfa8b-0170-8704-c677-004a96c37361" executionId="df3193f5-2d60-4a05-8b40-cd554ef396d3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="04756f31-d73b-d55f-7cc5-085a866bd7f8" executionId="08273488-1d67-4cb2-9d1e-19071ef03ade" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c4dadd56-dd63-f929-603d-326cf18a5f02" executionId="5a995b85-1949-46c9-a69a-dd944316866a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7e0e1d3e-df2a-5f32-e8df-e64e52be69b5" executionId="23e7927f-1023-46ec-95d1-bb5d83489a5d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="47fece51-957b-836e-f9b1-93d0589f4c44" executionId="c03a4a40-6f00-4945-8313-3fe7565737ad" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="97349e51-4aa2-7b1c-daab-8ce7b49c5682" executionId="bac2b09d-51dd-4f9b-8cae-dd72322fecd1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ebd355cd-73bc-83bc-91d5-149a86661ca6" executionId="f51a37ff-22cf-4d28-8ff9-16dd165dff2a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5b7942c3-b802-09ee-2b2a-e4109e9b8706" executionId="d2ad0fc0-2ef2-4c54-8fa8-b878793e7b55" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f1e94621-a365-549a-d374-afe7a99318a8" executionId="cc0d471b-5988-4012-bd7c-5cb91c5bfddb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6b780fc6-f368-6e3a-6fa9-24abb21c1805" executionId="01b2008b-8576-4511-bb7c-e81b97e1a59b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f36b0cd5-ee07-3d7d-37ec-ed7030c04a10" executionId="90a814d2-b1a6-4031-9b79-5a414338562d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="37258992-60b8-81e9-aac2-947e3ae28561" executionId="fc6af381-6326-4e23-9e40-d80f508b5802" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ec611a0f-ee39-5f7c-8df6-b360bd47193c" executionId="7a9f1ce7-0e49-447f-b8b4-27b518e6f808" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0d9626bc-8bff-21ee-6929-d9591af8cd33" executionId="f00a53d6-ab74-4af5-ba9b-0a8625c38a20" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f05d1e1d-03f5-839e-2aea-64394a691e7f" executionId="23e507d7-92c7-42e2-a2ac-74e771149ccd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2313c2de-fa51-501c-b1b7-2a10ec87aba9" executionId="56de8e4d-29cd-41f7-a17d-827198a72222" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="07613ecd-b661-b0e4-d44e-8427e8ff773c" executionId="59f9f13e-cb1b-48c3-b6c3-9cbaa62cd25f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5d24efa3-c212-3d37-1ad8-ee55146ceee5" executionId="e7a57b22-e010-49f6-9f3c-794168df4124" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="18" executed="18" passed="18" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.4+50e68bbb8b (64-bit .NET 10.0.8)&#xD;
+[xUnit.net 00:00:00.08]   Discovering: SpendTrack.UnitTests&#xD;
+[xUnit.net 00:00:00.14]   Discovered:  SpendTrack.UnitTests&#xD;
+[xUnit.net 00:00:00.17]   Starting:    SpendTrack.UnitTests&#xD;
+[xUnit.net 00:00:00.37]   Finished:    SpendTrack.UnitTests&#xD;
+</StdOut>
+    </Output>
+    <CollectorDataEntries>
+      <Collector agentName="DESKTOP-SICQLDJ" uri="datacollector://microsoft/CoverletCodeCoverage/1.0" collectorDisplayName="XPlat code coverage">
+        <UriAttachments>
+          <UriAttachment>
+            <A href="DESKTOP-SICQLDJ\coverage.cobertura.xml"></A>
+          </UriAttachment>
+        </UriAttachments>
+      </Collector>
+    </CollectorDataEntries>
+  </ResultSummary>
+</TestRun>

@@ -1,0 +1,143 @@
+{
+    "root_group": {
+        "id": "d41d8cd98f00b204e9800998ecf8427e",
+        "groups": {},
+        "checks": {
+                "report is successful": {
+                    "id": "b1e1d77a22d9d2c97eccb9aaec85670f",
+                    "passes": 600,
+                    "fails": 0,
+                    "name": "report is successful",
+                    "path": "::report is successful"
+                },
+                "report contains correct financial fields": {
+                    "name": "report contains correct financial fields",
+                    "path": "::report contains correct financial fields",
+                    "id": "8bde427e71f09f95442dc973545841fe",
+                    "passes": 600,
+                    "fails": 0
+                }
+            },
+        "name": "",
+        "path": ""
+    },
+    "metrics": {
+        "http_req_connecting": {
+            "p(95)": 0,
+            "avg": 0.059175148333333344,
+            "min": 0,
+            "med": 0,
+            "max": 5.481207,
+            "p(90)": 0
+        },
+        "http_req_failed": {
+            "passes": 0,
+            "fails": 600,
+            "thresholds": {
+                "rate<0.01": false
+            },
+            "value": 0
+        },
+        "vus": {
+            "value": 10,
+            "min": 10,
+            "max": 10
+        },
+        "iterations": {
+            "count": 600,
+            "rate": 9.941656340094937
+        },
+        "http_req_receiving": {
+            "med": 0.055403,
+            "max": 0.869449,
+            "p(90)": 0.12012500000000001,
+            "p(95)": 0.1490369999999999,
+            "avg": 0.07254529833333327,
+            "min": 0.0165
+        },
+        "data_sent": {
+            "count": 68400,
+            "rate": 1133.3488227708228
+        },
+        "data_received": {
+            "count": 597600,
+            "rate": 9901.889714734558
+        },
+        "http_req_blocked": {
+            "p(95)": 0.007701,
+            "avg": 0.09726635833333339,
+            "min": 0.0018,
+            "med": 0.0044,
+            "max": 7.544122,
+            "p(90)": 0.006510000000000002
+        },
+        "http_req_waiting": {
+            "p(90)": 5.5107451,
+            "p(95)": 6.532554049999996,
+            "avg": 4.844453068333331,
+            "min": 3.190041,
+            "med": 4.580904,
+            "max": 26.838604
+        },
+        "vus_max": {
+            "value": 10,
+            "min": 10,
+            "max": 10
+        },
+        "checks": {
+            "passes": 1200,
+            "fails": 0,
+            "thresholds": {
+                "rate>=0.99": false
+            },
+            "value": 1
+        },
+        "http_req_duration": {
+            "avg": 4.933295590000001,
+            "min": 3.234043,
+            "med": 4.662108,
+            "max": 27.018114,
+            "p(90)": 5.6129138,
+            "p(95)": 6.801041,
+            "thresholds": {
+                "p(95)<=500": false
+            }
+        },
+        "http_reqs": {
+            "count": 600,
+            "rate": 9.941656340094937
+        },
+        "iteration_duration": {
+            "p(90)": 1006.6014843,
+            "p(95)": 1007.7444094499999,
+            "avg": 1005.831131900001,
+            "min": 1003.455774,
+            "med": 1005.4794945,
+            "max": 1032.261242
+        },
+        "http_req_tls_handshaking": {
+            "avg": 0,
+            "min": 0,
+            "med": 0,
+            "max": 0,
+            "p(90)": 0,
+            "p(95)": 0
+        },
+        "http_req_sending": {
+            "p(95)": 0.03303099999999998,
+            "avg": 0.016297223333333343,
+            "min": 0.004601,
+            "med": 0.012,
+            "max": 0.400417,
+            "p(90)": 0.021611000000000002
+        },
+        "http_req_duration{expected_response:true}": {
+            "min": 3.234043,
+            "med": 4.662108,
+            "max": 27.018114,
+            "p(90)": 5.6129138,
+            "p(95)": 6.801041,
+            "avg": 4.933295590000001
+        }
+    }
+}

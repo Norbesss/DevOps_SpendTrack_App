@@ -1,0 +1,22 @@
+﻿utc=2026-12-11T09:38:38Z context=kind-spendtrack app_local_image_id=sha256:9b90c64aa1189a1d9f667292bf1c14a4c9b7e3da073958c2418e17b5502ce88f
+pod=spendtrack-api-8678f77749-2hr7d phase=Running ready=True imageID=docker.io/library/import-2026-12-11@sha256:f2a350c3fd5fcf4fca7e5a69e7b8a6db361e321bc44cf092934c5750212542bd
+pod=spendtrack-db-0 phase=Running ready=True imageID=docker.io/library/import-2026-12-11@sha256:c10abfb5504bf9e5c0a63eefca4447390f460ded93cc146fe3c540fb133d0126
+pod=spendtrack-migrate-e227c466-4k5h6 phase=Succeeded ready=False imageID=docker.io/library/import-2026-12-11@sha256:f2a350c3fd5fcf4fca7e5a69e7b8a6db361e321bc44cf092934c5750212542bd
+resources:
+NAME                             READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/spendtrack-api   1/1     1            1           114s
+
+NAME                             READY   AGE
+statefulset.apps/spendtrack-db   1/1     114s
+
+NAME                                    STATUS     COMPLETIONS   DURATION   AGE
+job.batch/spendtrack-migrate-e227c466   Complete   1/1           38s        114s
+
+NAME                     TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE
+service/spendtrack-api   ClusterIP   10.96.255.81   <none>        8080/TCP   114s
+service/spendtrack-db    ClusterIP   None           <none>        5432/TCP   114s
+
+NAME                                         STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/data-spendtrack-db-0   Bound    pvc-5680f1e1-017d-46d4-b91d-2f1c565d70ee   1Gi        RWO            standard       <unset>                 114s
+version:
+{"version":"dev","commit":"unknown"}
