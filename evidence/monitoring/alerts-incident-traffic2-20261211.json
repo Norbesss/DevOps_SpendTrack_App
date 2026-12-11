@@ -1,0 +1,1 @@
+{"status":"success","data":{"alerts":[{"labels":{"alertname":"SpendTrackDependencyNotReady","instance":"api:8080","job":"spendtrack","severity":"warning"},"annotations":{"summary":"SpendTrack readiness has been false for two minutes"},"state":"firing","activeAt":"2026-12-11T14:56:47.031043678Z","value":"0e+00"}]}}

@@ -1,0 +1,57 @@
+Start UTC: 2026-12-11T14:48:05Z
+ Container spendtrack-local-db-1 Stopping 
+ Container spendtrack-local-db-1 Stopped 
+DB stopped UTC: 2026-12-11T14:48:06Z
+readyz 503 and healthz 200 UTC: 2026-12-11T14:48:06Z
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+AssertionError
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+AssertionError
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+AssertionError
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+AssertionError
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+AssertionError
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+AssertionError
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+AssertionError
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+AssertionError
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+AssertionError
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+AssertionError
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+AssertionError
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+AssertionError
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+AssertionError
+Traceback (most recent call last):
+  File "<stdin>", line 3, in <module>
+AssertionError
+Dependency alert firing UTC: 2026-12-11T14:50:32Z
+captured 6 Grafana panels: evidence\monitoring\dashboard-incident-20261211.json
+ Container spendtrack-local-db-1 Starting 
+ Container spendtrack-local-db-1 Started 
+Readiness recovered UTC: 2026-12-11T14:50:36Z
+UC-01 smoke passed; id=2974fbd3-4b98-4adc-a0ed-862d905824a9
+UC-02 and UC-03 smoke passed; batch=20ec70c3-f9db-4e32-81c3-03200efd0e2a
+UC-04 smoke passed; invalid row atomic and corrected import accepted
+captured 6 Grafana panels: evidence\monitoring\dashboard-recovered-20261211.json
+Experiment completed UTC: 2026-12-11T14:50:38Z

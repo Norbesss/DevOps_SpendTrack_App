@@ -1,0 +1,7 @@
+Start UTC: 2026-12-11T14:53:30Z
+ Container spendtrack-local-db-1 Stopping 
+ Container spendtrack-local-db-1 Stopped 
+DB stopped UTC: 2026-12-11T14:53:30Z
+Expected readyz 503, got 000
+ Container spendtrack-local-db-1 Starting 
+ Container spendtrack-local-db-1 Started 

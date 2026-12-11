@@ -1,0 +1,766 @@
+{
+  "captured_at_utc": "2026-12-11T14:50:32.909661+00:00",
+  "phase": "incident",
+  "dashboard_uid": "spendtrack-overview",
+  "datasource_name": "Prometheus",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Request rate",
+      "targets": [
+        {
+          "expr": "sum by (route) (rate(http_requests_total{route=~\"/api/.*\"}[5m]))",
+          "response": {
+            "results": {
+              "A": {
+                "status": 200,
+                "frames": [
+                  {
+                    "schema": {
+                      "refId": "A",
+                      "meta": {
+                        "type": "numeric-multi",
+                        "typeVersion": [
+                          0,
+                          1
+                        ],
+                        "custom": {
+                          "resultType": "vector"
+                        },
+                        "executedQueryString": "Expr: sum by (route) (rate(http_requests_total{route=~\"/api/.*\"}[5m]))\nStep: 15s"
+                      },
+                      "fields": [
+                        {
+                          "name": "Time",
+                          "type": "time",
+                          "typeInfo": {
+                            "frame": "time.Time"
+                          },
+                          "config": {
+                            "interval": 15000
+                          }
+                        },
+                        {
+                          "name": "Value",
+                          "type": "number",
+                          "typeInfo": {
+                            "frame": "float64"
+                          },
+                          "labels": {
+                            "route": "/api/imports"
+                          },
+                          "config": {
+                            "displayNameFromDS": "{route=\"/api/imports\"}"
+                          }
+                        }
+                      ]
+                    },
+                    "data": {
+                      "values": [
+                        [
+                          1797000632993
+                        ],
+                        [
+                          0
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "schema": {
+                      "refId": "A",
+                      "meta": {
+                        "type": "numeric-multi",
+                        "typeVersion": [
+                          0,
+                          1
+                        ],
+                        "custom": {
+                          "resultType": "vector"
+                        }
+                      },
+                      "fields": [
+                        {
+                          "name": "Time",
+                          "type": "time",
+                          "typeInfo": {
+                            "frame": "time.Time"
+                          },
+                          "config": {
+                            "interval": 15000
+                          }
+                        },
+                        {
+                          "name": "Value",
+                          "type": "number",
+                          "typeInfo": {
+                            "frame": "float64"
+                          },
+                          "labels": {
+                            "route": "/api/transactions"
+                          },
+                          "config": {
+                            "displayNameFromDS": "{route=\"/api/transactions\"}"
+                          }
+                        }
+                      ]
+                    },
+                    "data": {
+                      "values": [
+                        [
+                          1797000632993
+                        ],
+                        [
+                          0
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "schema": {
+                      "refId": "A",
+                      "meta": {
+                        "type": "numeric-multi",
+                        "typeVersion": [
+                          0,
+                          1
+                        ],
+                        "custom": {
+                          "resultType": "vector"
+                        }
+                      },
+                      "fields": [
+                        {
+                          "name": "Time",
+                          "type": "time",
+                          "typeInfo": {
+                            "frame": "time.Time"
+                          },
+                          "config": {
+                            "interval": 15000
+                          }
+                        },
+                        {
+                          "name": "Value",
+                          "type": "number",
+                          "typeInfo": {
+                            "frame": "float64"
+                          },
+                          "labels": {
+                            "route": "/api/reports/monthly"
+                          },
+                          "config": {
+                            "displayNameFromDS": "{route=\"/api/reports/monthly\"}"
+                          }
+                        }
+                      ]
+                    },
+                    "data": {
+                      "values": [
+                        [
+                          1797000632993
+                        ],
+                        [
+                          0
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "schema": {
+                      "refId": "A",
+                      "meta": {
+                        "type": "numeric-multi",
+                        "typeVersion": [
+                          0,
+                          1
+                        ],
+                        "custom": {
+                          "resultType": "vector"
+                        }
+                      },
+                      "fields": [
+                        {
+                          "name": "Time",
+                          "type": "time",
+                          "typeInfo": {
+                            "frame": "time.Time"
+                          },
+                          "config": {
+                            "interval": 15000
+                          }
+                        },
+                        {
+                          "name": "Value",
+                          "type": "number",
+                          "typeInfo": {
+                            "frame": "float64"
+                          },
+                          "labels": {
+                            "route": "/api/categories"
+                          },
+                          "config": {
+                            "displayNameFromDS": "{route=\"/api/categories\"}"
+                          }
+                        }
+                      ]
+                    },
+                    "data": {
+                      "values": [
+                        [
+                          1797000632993
+                        ],
+                        [
+                          0
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "schema": {
+                      "refId": "A",
+                      "meta": {
+                        "type": "numeric-multi",
+                        "typeVersion": [
+                          0,
+                          1
+                        ],
+                        "custom": {
+                          "resultType": "vector"
+                        }
+                      },
+                      "fields": [
+                        {
+                          "name": "Time",
+                          "type": "time",
+                          "typeInfo": {
+                            "frame": "time.Time"
+                          },
+                          "config": {
+                            "interval": 15000
+                          }
+                        },
+                        {
+                          "name": "Value",
+                          "type": "number",
+                          "typeInfo": {
+                            "frame": "float64"
+                          },
+                          "labels": {
+                            "route": "/api/transactions/{id:guid}"
+                          },
+                          "config": {
+                            "displayNameFromDS": "{route=\"/api/transactions/{id:guid}\"}"
+                          }
+                        }
+                      ]
+                    },
+                    "data": {
+                      "values": [
+                        [
+                          1797000632993
+                        ],
+                        [
+                          0
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Server error ratio",
+      "targets": [
+        {
+          "expr": "sum(rate(http_requests_total{route=~\"/api/.*\",status=~\"5..\"}[5m])) / sum(rate(http_requests_total{route=~\"/api/.*\",status=~\"2..|5..\"}[5m]))",
+          "response": {
+            "results": {
+              "A": {
+                "status": 200,
+                "frames": [
+                  {
+                    "schema": {
+                      "refId": "A",
+                      "meta": {
+                        "typeVersion": [
+                          0,
+                          0
+                        ],
+                        "executedQueryString": "Expr: sum(rate(http_requests_total{route=~\"/api/.*\",status=~\"5..\"}[5m])) / sum(rate(http_requests_total{route=~\"/api/.*\",status=~\"2..|5..\"}[5m]))\nStep: 15s"
+                      },
+                      "fields": []
+                    },
+                    "data": {
+                      "values": []
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "HTTP p95 seconds",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{route=~\"/api/.*\",status=~\"2..|5..\"}[5m])))",
+          "response": {
+            "results": {
+              "A": {
+                "status": 200,
+                "frames": [
+                  {
+                    "schema": {
+                      "refId": "A",
+                      "meta": {
+                        "type": "numeric-multi",
+                        "typeVersion": [
+                          0,
+                          1
+                        ],
+                        "custom": {
+                          "resultType": "vector"
+                        },
+                        "executedQueryString": "Expr: histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{route=~\"/api/.*\",status=~\"2..|5..\"}[5m])))\nStep: 15s"
+                      },
+                      "fields": [
+                        {
+                          "name": "Time",
+                          "type": "time",
+                          "typeInfo": {
+                            "frame": "time.Time"
+                          },
+                          "config": {
+                            "interval": 15000
+                          }
+                        },
+                        {
+                          "name": "Value",
+                          "type": "number",
+                          "typeInfo": {
+                            "frame": "float64"
+                          },
+                          "labels": {},
+                          "config": {
+                            "displayNameFromDS": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{route=~\"/api/.*\",status=~\"2..|5..\"}[5m])))"
+                          }
+                        }
+                      ]
+                    },
+                    "data": {
+                      "values": [
+                        [
+                          1797000633027
+                        ],
+                        [
+                          null
+                        ]
+                      ],
+                      "entities": [
+                        null,
+                        {
+                          "NaN": [
+                            0
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Import outcomes",
+      "targets": [
+        {
+          "expr": "sum by (outcome) (rate(spendtrack_imports_total[5m]))",
+          "response": {
+            "results": {
+              "A": {
+                "status": 200,
+                "frames": [
+                  {
+                    "schema": {
+                      "refId": "A",
+                      "meta": {
+                        "type": "numeric-multi",
+                        "typeVersion": [
+                          0,
+                          1
+                        ],
+                        "custom": {
+                          "resultType": "vector"
+                        },
+                        "executedQueryString": "Expr: sum by (outcome) (rate(spendtrack_imports_total[5m]))\nStep: 15s"
+                      },
+                      "fields": [
+                        {
+                          "name": "Time",
+                          "type": "time",
+                          "typeInfo": {
+                            "frame": "time.Time"
+                          },
+                          "config": {
+                            "interval": 15000
+                          }
+                        },
+                        {
+                          "name": "Value",
+                          "type": "number",
+                          "typeInfo": {
+                            "frame": "float64"
+                          },
+                          "labels": {
+                            "outcome": "success"
+                          },
+                          "config": {
+                            "displayNameFromDS": "{outcome=\"success\"}"
+                          }
+                        }
+                      ]
+                    },
+                    "data": {
+                      "values": [
+                        [
+                          1797000633054
+                        ],
+                        [
+                          0
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "schema": {
+                      "refId": "A",
+                      "meta": {
+                        "type": "numeric-multi",
+                        "typeVersion": [
+                          0,
+                          1
+                        ],
+                        "custom": {
+                          "resultType": "vector"
+                        }
+                      },
+                      "fields": [
+                        {
+                          "name": "Time",
+                          "type": "time",
+                          "typeInfo": {
+                            "frame": "time.Time"
+                          },
+                          "config": {
+                            "interval": 15000
+                          }
+                        },
+                        {
+                          "name": "Value",
+                          "type": "number",
+                          "typeInfo": {
+                            "frame": "float64"
+                          },
+                          "labels": {
+                            "outcome": "invalid"
+                          },
+                          "config": {
+                            "displayNameFromDS": "{outcome=\"invalid\"}"
+                          }
+                        }
+                      ]
+                    },
+                    "data": {
+                      "values": [
+                        [
+                          1797000633054
+                        ],
+                        [
+                          0
+                        ]
+                      ]
+                    }
+                  },
+                  {
+                    "schema": {
+                      "refId": "A",
+                      "meta": {
+                        "type": "numeric-multi",
+                        "typeVersion": [
+                          0,
+                          1
+                        ],
+                        "custom": {
+                          "resultType": "vector"
+                        }
+                      },
+                      "fields": [
+                        {
+                          "name": "Time",
+                          "type": "time",
+                          "typeInfo": {
+                            "frame": "time.Time"
+                          },
+                          "config": {
+                            "interval": 15000
+                          }
+                        },
+                        {
+                          "name": "Value",
+                          "type": "number",
+                          "typeInfo": {
+                            "frame": "float64"
+                          },
+                          "labels": {
+                            "outcome": "conflict"
+                          },
+                          "config": {
+                            "displayNameFromDS": "{outcome=\"conflict\"}"
+                          }
+                        }
+                      ]
+                    },
+                    "data": {
+                      "values": [
+                        [
+                          1797000633054
+                        ],
+                        [
+                          0
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Import p95 seconds",
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(spendtrack_import_duration_seconds_bucket[5m])))",
+          "response": {
+            "results": {
+              "A": {
+                "status": 200,
+                "frames": [
+                  {
+                    "schema": {
+                      "refId": "A",
+                      "meta": {
+                        "type": "numeric-multi",
+                        "typeVersion": [
+                          0,
+                          1
+                        ],
+                        "custom": {
+                          "resultType": "vector"
+                        },
+                        "executedQueryString": "Expr: histogram_quantile(0.95, sum by (le) (rate(spendtrack_import_duration_seconds_bucket[5m])))\nStep: 15s"
+                      },
+                      "fields": [
+                        {
+                          "name": "Time",
+                          "type": "time",
+                          "typeInfo": {
+                            "frame": "time.Time"
+                          },
+                          "config": {
+                            "interval": 15000
+                          }
+                        },
+                        {
+                          "name": "Value",
+                          "type": "number",
+                          "typeInfo": {
+                            "frame": "float64"
+                          },
+                          "labels": {},
+                          "config": {
+                            "displayNameFromDS": "histogram_quantile(0.95, sum by (le) (rate(spendtrack_import_duration_seconds_bucket[5m])))"
+                          }
+                        }
+                      ]
+                    },
+                    "data": {
+                      "values": [
+                        [
+                          1797000633071
+                        ],
+                        [
+                          null
+                        ]
+                      ],
+                      "entities": [
+                        null,
+                        {
+                          "NaN": [
+                            0
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Readiness and scrape",
+      "targets": [
+        {
+          "expr": "spendtrack_readiness",
+          "response": {
+            "results": {
+              "A": {
+                "status": 200,
+                "frames": [
+                  {
+                    "schema": {
+                      "refId": "A",
+                      "meta": {
+                        "type": "numeric-multi",
+                        "typeVersion": [
+                          0,
+                          1
+                        ],
+                        "custom": {
+                          "resultType": "vector"
+                        },
+                        "executedQueryString": "Expr: spendtrack_readiness\nStep: 15s"
+                      },
+                      "fields": [
+                        {
+                          "name": "Time",
+                          "type": "time",
+                          "typeInfo": {
+                            "frame": "time.Time"
+                          },
+                          "config": {
+                            "interval": 15000
+                          }
+                        },
+                        {
+                          "name": "spendtrack_readiness",
+                          "type": "number",
+                          "typeInfo": {
+                            "frame": "float64"
+                          },
+                          "labels": {
+                            "__name__": "spendtrack_readiness",
+                            "instance": "api:8080",
+                            "job": "spendtrack"
+                          },
+                          "config": {
+                            "displayNameFromDS": "spendtrack_readiness{instance=\"api:8080\", job=\"spendtrack\"}"
+                          }
+                        }
+                      ]
+                    },
+                    "data": {
+                      "values": [
+                        [
+                          1797000633086
+                        ],
+                        [
+                          0
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "expr": "up{job=\"spendtrack\"}",
+          "response": {
+            "results": {
+              "B": {
+                "status": 200,
+                "frames": [
+                  {
+                    "schema": {
+                      "refId": "B",
+                      "meta": {
+                        "type": "numeric-multi",
+                        "typeVersion": [
+                          0,
+                          1
+                        ],
+                        "custom": {
+                          "resultType": "vector"
+                        },
+                        "executedQueryString": "Expr: up{job=\"spendtrack\"}\nStep: 15s"
+                      },
+                      "fields": [
+                        {
+                          "name": "Time",
+                          "type": "time",
+                          "typeInfo": {
+                            "frame": "time.Time"
+                          },
+                          "config": {
+                            "interval": 15000
+                          }
+                        },
+                        {
+                          "name": "up",
+                          "type": "number",
+                          "typeInfo": {
+                            "frame": "float64"
+                          },
+                          "labels": {
+                            "__name__": "up",
+                            "instance": "api:8080",
+                            "job": "spendtrack"
+                          },
+                          "config": {
+                            "displayNameFromDS": "up{instance=\"api:8080\", job=\"spendtrack\"}"
+                          }
+                        }
+                      ]
+                    },
+                    "data": {
+                      "values": [
+                        [
+                          1797000633104
+                        ],
+                        [
+                          1
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

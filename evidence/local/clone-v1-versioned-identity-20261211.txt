@@ -1,0 +1,5 @@
+version=v1.0.0
+commit=c4a9d4c90a256bc222b301d0402285768eee9055
+running_image_id=sha256:ad47c747a71cc8f5731c541e9c5a57126bca4d3e3b23cf3f3d9e67537bc5761f
+candidate_image_id=sha256:ad47c747a71cc8f5731c541e9c5a57126bca4d3e3b23cf3f3d9e67537bc5761f
+result=matched

@@ -1,5 +1,7 @@
 **/bin/
 **/obj/
+**/__pycache__/
+**/*.pyc
 .env
 .codex-gitconfig
 .env.*
@@ -11,8 +13,9 @@
 **/*.dump
 **/*.bak
 evidence/security/spendtrack-image.tar
+evidence/security/*image*.tar
 evidence/security/.trivy-cache/
-.secret-scan-stage/
+.secret-scan-stage*/
 .clean-room/
 .tools/
 **/*.key

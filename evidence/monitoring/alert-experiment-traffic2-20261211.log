@@ -1,0 +1,25 @@
+Start UTC: 2026-12-11T14:56:42Z
+ Container spendtrack-local-db-1 Stopping 
+ Container spendtrack-local-db-1 Stopped 
+DB stopped UTC: 2026-12-11T14:56:43Z
+readyz 503 and healthz 200 UTC: 2026-12-11T14:56:43Z
+Business request 503 UTC: 2026-12-11T14:56:46Z
+Business request 503 UTC: 2026-12-11T14:57:01Z
+Business request 503 UTC: 2026-12-11T14:57:17Z
+Business request 503 UTC: 2026-12-11T14:57:33Z
+Business request 503 UTC: 2026-12-11T14:57:49Z
+Business request 503 UTC: 2026-12-11T14:58:06Z
+Business request 503 UTC: 2026-12-11T14:58:22Z
+Business request 503 UTC: 2026-12-11T14:58:38Z
+Business request 503 UTC: 2026-12-11T14:58:54Z
+Business request 503 UTC: 2026-12-11T14:59:10Z
+Dependency alert firing UTC: 2026-12-11T14:59:10Z
+captured 6 Grafana panels: evidence\monitoring\dashboard-incident-final-20261211.json
+ Container spendtrack-local-db-1 Starting 
+ Container spendtrack-local-db-1 Started 
+Readiness recovered UTC: 2026-12-11T14:59:14Z
+UC-01 smoke passed; id=0c574f18-237f-4a08-91ba-77ceff285d29
+UC-02 and UC-03 smoke passed; batch=ca203876-e760-4c30-b28a-7fab8abc2890
+UC-04 smoke passed; invalid row atomic and corrected import accepted
+captured 6 Grafana panels: evidence\monitoring\dashboard-recovered-final-20261211.json
+Experiment completed UTC: 2026-12-11T14:59:36Z

@@ -1,0 +1,19 @@
+LAST SEEN   TYPE      REASON              OBJECT                                 MESSAGE
+2m45s       Normal    Pulled              pod/spendtrack-db-0                    Container image "postgres:17.2-alpine" already present on machine
+2m47s       Normal    SandboxChanged      pod/spendtrack-db-0                    Pod sandbox changed, it will be killed and re-created.
+2m47s       Normal    SandboxChanged      pod/spendtrack-api-8678f77749-2hr7d    Pod sandbox changed, it will be killed and re-created.
+2m45s       Normal    Pulled              pod/spendtrack-api-8678f77749-2hr7d    Container image "spendtrack:local" already present on machine
+2m44s       Normal    Created             pod/spendtrack-db-0                    Created container: postgres
+2m44s       Normal    Created             pod/spendtrack-api-8678f77749-2hr7d    Created container: api
+2m43s       Normal    Started             pod/spendtrack-api-8678f77749-2hr7d    Started container api
+2m43s       Warning   Unhealthy           pod/spendtrack-db-0                    Readiness probe failed: /var/run/postgresql:5432 - rejecting connections
+2m43s       Normal    Started             pod/spendtrack-db-0                    Started container postgres
+2m11s       Warning   Unhealthy           pod/spendtrack-api-8678f77749-2hr7d    Startup probe failed: Get "http://10.244.0.8:8080/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+46s         Normal    ScalingReplicaSet   deployment/spendtrack-api              Scaled up replica set spendtrack-api-5f5459c775 from 0 to 1
+46s         Normal    SuccessfulCreate    replicaset/spendtrack-api-5f5459c775   Created pod: spendtrack-api-5f5459c775-9n8n9
+45s         Normal    Scheduled           pod/spendtrack-api-5f5459c775-9n8n9    Successfully assigned spendtrack-dev/spendtrack-api-5f5459c775-9n8n9 to spendtrack-control-plane
+7s          Normal    Pulling             pod/spendtrack-api-5f5459c775-9n8n9    Pulling image "ghcr.io/norbesss/spendtrack:v0-no-such-release-20261211"
+19s         Warning   Failed              pod/spendtrack-api-5f5459c775-9n8n9    Error: ImagePullBackOff
+19s         Normal    BackOff             pod/spendtrack-api-5f5459c775-9n8n9    Back-off pulling image "ghcr.io/norbesss/spendtrack:v0-no-such-release-20261211"
+7s          Warning   Failed              pod/spendtrack-api-5f5459c775-9n8n9    Error: ErrImagePull
+7s          Warning   Failed              pod/spendtrack-api-5f5459c775-9n8n9    Failed to pull image "ghcr.io/norbesss/spendtrack:v0-no-such-release-20261211": failed to pull and unpack image "ghcr.io/norbesss/spendtrack:v0-no-such-release-20261211": failed to resolve reference "ghcr.io/norbesss/spendtrack:v0-no-such-release-20261211": failed to authorize: failed to fetch anonymous token: unexpected status from GET request to https://ghcr.io/token?scope=repository%3Anorbesss%2Fspendtrack%3Apull&service=ghcr.io: 403 Forbidden

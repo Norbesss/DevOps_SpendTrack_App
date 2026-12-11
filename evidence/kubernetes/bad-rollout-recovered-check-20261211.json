@@ -1,0 +1,17 @@
+﻿{
+    "marker":  {
+                   "id":  "105dbb62-1be8-4fe2-9ffe-c8315286adec",
+                   "categoryId":  "a19b78aa-29b4-44d7-b250-a218cf496c9a",
+                   "amount":  321.00,
+                   "type":  "Expense",
+                   "date":  "2026-12-11",
+                   "description":  "Synthetic bad rollout marker",
+                   "externalId":  null
+               },
+    "capturedAtUtc":  "2026-12-11T15:31:01.3392652Z",
+    "version":  {
+                    "version":  "dev",
+                    "commit":  "unknown"
+                },
+    "image":  "spendtrack:local"
+}

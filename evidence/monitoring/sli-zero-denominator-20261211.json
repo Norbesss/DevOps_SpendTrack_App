@@ -1,0 +1,13 @@
+﻿{
+    "query":  "(sum(rate(http_requests_total{route=\"/api/never\",status=~\"5..\"}[5m])) or vector(0)) / sum(rate(http_requests_total{route=\"/api/never\",status=~\"2..|5..\"}[5m]))",
+    "checkedAtUtc":  "2026-12-11T15:23:16.3378852Z",
+    "response":  {
+                     "status":  "success",
+                     "data":  {
+                                  "resultType":  "vector",
+                                  "result":  [
+
+                                             ]
+                              }
+                 }
+}

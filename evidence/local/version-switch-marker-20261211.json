@@ -1,0 +1,21 @@
+﻿{
+    "transaction":  {
+                        "id":  "b1d442ab-a2aa-4b49-932d-80a6745b8e82",
+                        "categoryId":  "7ff3c431-b15a-4497-8187-26caef608479",
+                        "amount":  1200,
+                        "type":  "Expense",
+                        "date":  "2026-12-11",
+                        "description":  "Synthetic version marker",
+                        "externalId":  null
+                    },
+    "capturedAtUtc":  "2026-12-11T15:13:32.6630610Z",
+    "category":  {
+                     "id":  "7ff3c431-b15a-4497-8187-26caef608479",
+                     "name":  "VersionSwitch-45af8426e2874d16928ebf2f8371b0e1",
+                     "monthlyLimit":  1000
+                 },
+    "version":  {
+                    "version":  "v1.0.0",
+                    "commit":  "c4a9d4c90a256bc222b301d0402285768eee9055"
+                }
+}

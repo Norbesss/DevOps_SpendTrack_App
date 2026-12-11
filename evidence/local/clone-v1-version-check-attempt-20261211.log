@@ -1,0 +1,4 @@
+expected_version=v1.0.0
+actual_version=local
+actual_commit=c4a9d4c90a256bc222b301d0402285768eee9055
+result=failed
