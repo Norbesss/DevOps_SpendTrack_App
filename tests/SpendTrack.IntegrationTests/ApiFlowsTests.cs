@@ -65,6 +65,37 @@ public sealed class ApiFlowsTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task Budget_report_includes_unused_categories_and_month_only_expenses()
+    {
+        var prefix = "Budget-" + Guid.NewGuid().ToString("N");
+        var food = await Category(prefix + "-Food");
+        var unused = await Category(prefix + "-Unused");
+        foreach (var (amount, type, date) in new[]
+        {
+            (1200m, "Expense", "2026-12-10"),
+            (5000m, "Income", "2026-12-10"),
+            (100m, "Expense", "2027-01-01")
+        })
+        {
+            var response = await _client.PostAsJsonAsync("/api/transactions", new { categoryId = food, amount, type, date, description = "Synthetic budget test" });
+            Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        }
+        var report = await _client.GetFromJsonAsync<JsonElement>("/api/reports/budget?month=2026-12");
+        var budgets = report.GetProperty("budgets").EnumerateArray().ToArray();
+        Assert.Equal(2, budgets.Length);
+        var used = Assert.Single(budgets, x => x.GetProperty("categoryId").GetGuid() == food);
+        Assert.Equal(1000m, used.GetProperty("monthlyLimit").GetDecimal());
+        Assert.Equal(1200m, used.GetProperty("spent").GetDecimal());
+        Assert.Equal(-200m, used.GetProperty("remaining").GetDecimal());
+        Assert.True(used.GetProperty("overLimit").GetBoolean());
+        var empty = Assert.Single(budgets, x => x.GetProperty("categoryId").GetGuid() == unused);
+        Assert.Equal(0m, empty.GetProperty("spent").GetDecimal());
+        Assert.Equal(1000m, empty.GetProperty("remaining").GetDecimal());
+        Assert.False(empty.GetProperty("overLimit").GetBoolean());
+        Assert.Equal(HttpStatusCode.BadRequest, (await _client.GetAsync("/api/reports/budget?month=bad")).StatusCode);
+    }
+
+    [Fact]
     public async Task UC02_and_UC03_import_is_idempotent_and_month_boundaries_hold()
     {
         var name = "Import-" + Guid.NewGuid().ToString("N");

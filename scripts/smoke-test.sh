@@ -8,7 +8,7 @@ for _ in $(seq 1 60); do
   sleep 2
 done
 curl --silent --fail --max-time 3 "$base/readyz" >/dev/null
-curl --silent --fail --max-time 3 "$base/version" | python3 -c 'import json,sys; assert "version" in json.load(sys.stdin)'
+curl --silent --fail --max-time 3 "$base/version" | python3 -c 'import json,os,sys; v=json.load(sys.stdin); assert "version" in v; expected=os.getenv("SMOKE_EXPECTED_VERSION"); commit=os.getenv("SMOKE_EXPECTED_COMMIT"); assert not expected or v["version"]==expected, (v,expected); assert not commit or v["commit"]==commit, (v,commit)'
 id="smoke-$(date +%s)-$$"
 export SMOKE_BASE="$base" SMOKE_ID="$id"
 python3 - <<'PY'

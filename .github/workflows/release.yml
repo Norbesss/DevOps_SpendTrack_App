@@ -33,7 +33,7 @@ jobs:
         run: |
           bash scripts/init-local.sh
           docker compose up -d --no-build
-          bash scripts/smoke-test.sh
+          SMOKE_EXPECTED_VERSION="$GITHUB_REF_NAME" SMOKE_EXPECTED_COMMIT="$GITHUB_SHA" bash scripts/smoke-test.sh
       - name: Cleanup test environment
         if: always()
         run: docker compose down
@@ -77,11 +77,22 @@ jobs:
           [[ "$digest" =~ ^sha256:[a-f0-9]{64}$ ]]
           sha_digest="$(docker buildx imagetools inspect "$image:$GITHUB_SHA" --format '{{.Manifest.Digest}}')"
           test "$digest" = "$sha_digest"
-          printf 'tag=%s\ncommit=%s\nimage=%s@%s\n' "$GITHUB_REF_NAME" "$GITHUB_SHA" "$image" "$digest" > evidence/security/release-manifest.txt
-          cat evidence/security/release-manifest.txt
-          printf 'SpendTrack %s\n\nCommit: %s\nImage: %s@%s\n' "$GITHUB_REF_NAME" "$GITHUB_SHA" "$image" "$digest" > evidence/security/release-notes.txt
           echo "PUBLISHED_IMAGE=$image@$digest" >> "$GITHUB_ENV"
           docker pull "$image@$digest"
+          local_id="$(cat evidence/security/local-image-id.txt)"
+          pulled_id="$(docker image inspect "$image@$digest" --format '{{.Id}}')"
+          test "$local_id" = "$pulled_id"
+          printf 'tag=%s\ncommit=%s\nlocal_image_id=%s\nregistry_image=%s@%s\nregistry_pulled_image_id=%s\n' "$GITHUB_REF_NAME" "$GITHUB_SHA" "$local_id" "$image" "$digest" "$pulled_id" > evidence/security/release-manifest.txt
+          cat evidence/security/release-manifest.txt
+          printf 'SpendTrack %s\n\nCommit: %s\nImage: %s@%s\n' "$GITHUB_REF_NAME" "$GITHUB_SHA" "$image" "$digest" > evidence/security/release-notes.txt
+      - name: Final registry Trivy JSON
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: ${{ env.PUBLISHED_IMAGE }}
+          format: json
+          output: evidence/security/trivy-registry.json
+          exit-code: '0'
       - name: Verify final registry artifact
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
@@ -94,7 +105,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" evidence/security/release-manifest.txt evidence/security/sbom.cdx.json evidence/security/trivy.json --title "$GITHUB_REF_NAME" --notes-file evidence/security/release-notes.txt
+          gh release create "$GITHUB_REF_NAME" evidence/security/release-manifest.txt evidence/security/sbom.cdx.json evidence/security/trivy.json evidence/security/trivy-registry.json --title "$GITHUB_REF_NAME" --notes-file evidence/security/release-notes.txt
       - name: Release evidence
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1

@@ -194,6 +194,23 @@ app.MapGet("/api/reports/monthly", async (string month, SpendTrackDb db) =>
     var byCategory = await query.Where(x => x.Type == TransactionType.Expense).GroupBy(x => new { x.CategoryId, x.Category.Name, x.Category.MonthlyLimit }).Select(g => new { g.Key.CategoryId, Category = g.Key.Name, Total = g.Sum(x => x.Amount), MonthlyLimit = g.Key.MonthlyLimit }).ToListAsync();
     return Results.Ok(new { month, income, expense, balance = income - expense, categories = byCategory.Select(x => new { x.CategoryId, x.Category, x.Total, x.MonthlyLimit, OverLimit = x.MonthlyLimit != null && x.Total > x.MonthlyLimit }) });
 });
+app.MapGet("/api/reports/budget", async (string month, SpendTrackDb db) =>
+{
+    DateOnly start, end;
+    try { (start, end) = Rules.Month(month); } catch { return Bad("invalid_month", "month must be yyyy-MM"); }
+    var budgets = await db.Categories.AsNoTracking()
+        .Where(c => c.MonthlyLimit != null)
+        .OrderBy(c => c.Name)
+        .Select(c => new
+        {
+            c.Id,
+            c.Name,
+            Limit = c.MonthlyLimit!.Value,
+            Spent = db.Transactions.Where(t => t.CategoryId == c.Id && t.Date >= start && t.Date < end && t.Type == TransactionType.Expense)
+                .Sum(t => (decimal?)t.Amount) ?? 0m
+        }).ToListAsync();
+    return Results.Ok(new { month, budgets = budgets.Select(x => new { categoryId = x.Id, category = x.Name, monthlyLimit = x.Limit, spent = x.Spent, remaining = x.Limit - x.Spent, overLimit = x.Spent > x.Limit }) });
+});
 
 app.Run();
 
