@@ -1,4 +1,4 @@
-# SpendTrack
+# SpendTrack - Egyéni projektmunka a "Felhő és DevOps alapok gyakorlat" kurzusra 
 
 Egyfelhasználós, kizárólag szintetikus HUF adatokra szánt REST API. Kategóriákat és tranzakciókat kezel, atomi CSV importot végez stabil külső azonosító szerinti duplikációszűréssel, és havi riportot készít. Nem internetre szánt pénzügyi szolgáltatás: nincs bejelentkezés. Az API csak helyi `127.0.0.1:8080` címen érhető el Compose alatt.
 
@@ -31,7 +31,7 @@ curl -sS -X POST http://127.0.0.1:8080/api/categories -H 'Content-Type: applicat
 curl -sS -F 'file=@samples/transactions-valid.csv' http://127.0.0.1:8080/api/imports
 ```
 
-A helyi, még nem commitolt `v1.1.0` jelölt változat additív `GET /api/reports/budget?month=2026-12` végpontot ad. A limitekkel rendelkező kategóriákat akkor is megjeleníti, ha nincs havi kiadásuk; `spent`, `remaining` és `overLimit` mezőt ad. A korábbi `/api/reports/monthly` válasz változatlan. Az új végpontot 15/15 PostgreSQL integrációs teszt és helyi v1.0→v1.1→v1.0 Compose image-csere ellenőrizte ([E-022/E-024](evidence/README.md)); még nincs v1.1 release.
+A publikált [`v1.1.0`](https://github.com/Norbesss/DevOps_SpendTrack_App/releases/tag/v1.1.0) additív `GET /api/reports/budget?month=2026-12` végpontot ad. A limitekkel rendelkező kategóriákat akkor is megjeleníti, ha nincs havi kiadásuk; `spent`, `remaining` és `overLimit` mezőt ad. A korábbi `/api/reports/monthly` válasz változatlan. A funkciót 15/15 helyi PostgreSQL integrációs teszt, majd DEV és PROD runtime ellenőrzés igazolta ([E-022, E-030 és E-031](evidence/README.md)).
 
 A CSV UTF-8, max. 1 MiB és 1000 adatsor; fejléc: `external_id,date,type,amount,category,description`. ISO dátum, pont tizedesjel és szabványos idézőjelek. Előbb hozd létre a minták `Salary` és `Food` kategóriáit. `transactions-valid.csv`: 3 import, 0 duplikált; ismételve 0 import, 3 duplikált. `transactions-invalid.csv`: 2. sor után a 3. adatsor `amount` hibája miatt minden sor elutasítva. `transactions-duplicate.csv` az érvényes minta után 0 import, 1 duplikált. Egy korábban látott `external_id` eltérő tartalommal 409.
 
@@ -45,8 +45,14 @@ dotnet test tests/SpendTrack.IntegrationTests --no-build
 dotnet format SpendTrack.slnx --verify-no-changes --no-restore
 ```
 
-Az üzleti integrációs tesztek Testcontainersszel valódi PostgreSQL-t indítanak, működő Docker daemon kell. Helyben 18 unit és 14 integrációs teszt sikeres, köztük atomi import és DB-kiesési regresszió. A [GitHub CI run #5](https://github.com/Norbesss/DevOps_SpendTrack_App/actions/runs/48769989148) `verify` jobja ugyanezekkel a tesztszámokkal, image builddel és Compose UC-01–04 smoke-kal sikeres; a teljes run sikertelen, mert a `security` job Gitleaks telepítési modulútvonala hibás volt. A modulútvonalat helyben javítottuk, az új távoli futás még hiányzik. Az első Compose indítás külön `migrate` konténerrel futtat EF migrációt; az API readiness csak ezután lesz sikeres. OpenAPI: `/openapi/v1.json`.
+Az üzleti integrációs tesztek Testcontainersszel valódi PostgreSQL-t indítanak, működő Docker daemon kell. A korábbi helyi mérés 18 unit és 14 integrációs tesztet igazolt; a v1.1.0 jelölt későbbi helyi mérése 18/18 unit és 15/15 integrációs teszt ([E-022](evidence/README.md)). A [régi CI-futás](https://github.com/Norbesss/DevOps_SpendTrack_App/actions/runs/48769989148) `verify` jobja sikeres, a teljes futás Gitleaks modulútvonalhiba miatt sikertelen volt. A javítás utáni [CI a jelenlegi HEAD-en](https://github.com/Norbesss/DevOps_SpendTrack_App/actions/runs/48984097152) `verify` és `security` jobja 2026-12-12-én sikeresen lezárult ([E-027](evidence/README.md)). Az első Compose indítás külön `migrate` konténerrel futtat EF migrációt; az API readiness csak ezután lesz sikeres. OpenAPI: `/openapi/v1.json`.
 
 A Docker Desktopot Windows alatt külön el kell indítani; ellenőrzés: `docker info`. A `docker compose ps`, `docker compose logs api migrate db`, `curl -i http://127.0.0.1:8080/readyz` parancsok segítenek hibánál. A konténeres perzisztencia és helyreállítás a [runbookban](docs/RUNBOOK.md), a kind/Helm telepítés a [deployment leírásban](docs/DEPLOYMENT.md), a GitOps folyamat a [GitOps leírásban](docs/GITOPS.md) szerepel.
 
 ## Bizonyíték és korlátok
+
+A két publikált release: [`v1.0.0`](https://github.com/Norbesss/DevOps_SpendTrack_App/releases/tag/v1.0.0) és [`v1.1.0`](https://github.com/Norbesss/DevOps_SpendTrack_App/releases/tag/v1.1.0); forráscommitjuk és GHCR digestjük az [E-028 sorban](evidence/README.md) szerepel. A megvalósult út: sikeres CI és release → GHCR digest → DEV promotion PR → Argo CD szinkron és runtime verification → legfeljebb 48 órás DEV proofot ellenőrző PROD gate és promotion PR → PROD verification → Git revert rollback és recovery. A részleteket a [GitOps leírás](docs/GITOPS.md) rögzíti.
+
+A legutóbb helyben bizonyított állapotban a `kind-spendtrack` DEV v1.1.0 1/1 API replikával, a PROD v1.1.0 2/2 replikával `Synced/Healthy` volt. A PROD váltás, rollback és recovery során egy szintetikus, 125 HUF-os marker tranzakció teljes JSON-ja egyezett; az UC-01–04 smoke futások exit 0-val zártak, a budget példa 100 HUF limit mellett 125 HUF kiadást és −25 HUF fennmaradó keretet adott. Részletek: [DEV E-030](evidence/README.md), [PROD E-031](evidence/README.md), [rollback E-033 és recovery E-034](evidence/README.md). Ezek rögzített futási bizonyítékok, nem új élő klaszterlekérdezések.
+
+A PROD helyi kind szimuláció, nem felhős magas rendelkezésre állású szolgáltatás. Az API-n nincs autentikáció, ezért nem való nyilvános internetre vagy valódi pénzügyi adatokra. Az Argo CD `prune: false` mellett elavult migrációs Jobokat célzottan, kézzel távolítottak el ([E-032](evidence/README.md)); a rollback sem automatikus. Egy marker egyezése nem bizonyít teljes adatvesztésmentességet, sémadowngrade-et vagy megszakításmentességet. A [korábbi DB-incidens 8 s helyi recovery mérése](docs/POSTMORTEM.md) külön kísérlet; GitOps RTO és 24 órás SLO nem lett mérve. [Biztonság](docs/SECURITY.md), [architektúra](docs/ARCHITECTURE.md), [átadás](docs/HANDOFF.md).

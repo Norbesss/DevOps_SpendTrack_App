@@ -1,0 +1,5 @@
+# SpendTrack átadás
+
+**Rögzített állapot (2026-12-12 UTC):** a helyi `main` HEAD `3cfef1af4a919149848c4485a2e7905f5fa8d0ca`. A [CI ezen a commiton](https://github.com/Norbesss/DevOps_SpendTrack_App/actions/runs/48984097152) sikeres `verify` és `security` jobbal zárult. A [v1.0.0](https://github.com/Norbesss/DevOps_SpendTrack_App/releases/tag/v1.0.0) és [v1.1.0](https://github.com/Norbesss/DevOps_SpendTrack_App/releases/tag/v1.1.0) publikált release. A legutóbb rögzített helyi kind DEV és PROD állapot v1.1.0, `Synced/Healthy`, API 1/1 és 2/2; új élő klaszterlekérdezés nem történt.
+
+Az [evidence index](../evidence/README.md) E-027–E-034 sorai a sikeres CI, release, DEV/PROD promotion, kézi Job-takarítás, Git revert rollback és recovery nyers forrásaihoz vezetnek. A [GitOps életciklus](GITOPS.md) rögzíti a digesteket és commitokat, a [deployment leírás](DEPLOYMENT.md) az infrastruktúrát, a [runbook](RUNBOOK.md) a helyi üzemeltetést, a [security leírás](SECURITY.md) a korlátokat. A december 11-i E-001–E-026 sorok, köztük a sikertelen próbák, történetileg megmaradtak.
