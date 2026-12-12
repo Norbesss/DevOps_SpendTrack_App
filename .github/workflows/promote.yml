@@ -50,7 +50,13 @@ jobs:
           assert proof['smoke_exit_code'] == 0 and proof['ready_replicas'] == proof['desired_replicas'] == 1
           assert re.fullmatch(r'v\d+\.\d+\.\d+', proof['runtime_version'])
           path = pathlib.Path('evidence/gitops/dev-smoke.log')
-          assert hashlib.sha256(path.read_bytes()).hexdigest() == proof['smoke_log_sha256']
+          actual_hash = hashlib.sha256(path.read_bytes()).hexdigest()
+          expected_hash = proof['smoke_log_sha256']
+
+          assert actual_hash == expected_hash, (
+              f"DEV smoke log hash mismatch: "
+              f"expected={expected_hash}, actual={actual_hash}"
+          )
           verified = dt.datetime.fromisoformat(proof['verified_at_utc'].replace('Z', '+00:00'))
           age = dt.datetime.now(dt.timezone.utc) - verified
           assert dt.timedelta(0) <= age <= dt.timedelta(hours=48), 'DEV verification is stale'

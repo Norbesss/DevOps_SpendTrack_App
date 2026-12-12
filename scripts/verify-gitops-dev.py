@@ -88,7 +88,11 @@ def main() -> None:
     else:
         bash = os.environ.get("BASH_BIN", shutil.which("bash") or "bash")
     run = subprocess.run([bash, "scripts/smoke-test.sh"], cwd=ROOT, env={**os.environ, "SMOKE_BASE_URL": args.base_url}, capture_output=True, text=True, encoding="utf-8")
-    smoke_path.write_text(run.stdout + run.stderr + f"\nEXIT_CODE={run.returncode}\n", encoding="utf-8")
+    smoke_path.write_text(
+        run.stdout + run.stderr + f"\nEXIT_CODE={run.returncode}\n",
+        encoding="utf-8",
+        newline="\n"
+    )
     if run.returncode:
         raise RuntimeError(f"DEV UC smoke failed; see {smoke_path}")
     proof = {
