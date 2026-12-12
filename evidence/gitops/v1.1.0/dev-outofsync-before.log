@@ -1,0 +1,3 @@
+NAME              SYNC STATUS   HEALTH STATUS
+spendtrack-dev    OutOfSync     Healthy
+spendtrack-prod   Synced        Healthy
