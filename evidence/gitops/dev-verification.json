@@ -1,0 +1,22 @@
+{
+  "verified_at_utc": "2026-12-12T11:50:02.727222+00:00",
+  "context": "kind-spendtrack",
+  "namespace": "spendtrack-dev",
+  "digest": "sha256:72e9bacacd407aac8817c8b971f372d09df8d87c2fa74fbd2905071d7dadb2bd",
+  "runtime_image": "ghcr.io/norbesss/spendtrack@sha256:72e9bacacd407aac8817c8b971f372d09df8d87c2fa74fbd2905071d7dadb2bd",
+  "pod_image_ids": [
+    "ghcr.io/norbesss/spendtrack@sha256:72e9bacacd407aac8817c8b971f372d09df8d87c2fa74fbd2905071d7dadb2bd"
+  ],
+  "runtime_version": "v1.0.0",
+  "runtime_commit": "381bf4bdee69324df1939100e2ac50d257a77da7",
+  "argocd_sync": "Synced",
+  "argocd_health": "Healthy",
+  "source_revisions": [
+    "7411485cacd9bb336186afd4aff7143c3d943309",
+    "7411485cacd9bb336186afd4aff7143c3d943309"
+  ],
+  "desired_replicas": 1,
+  "ready_replicas": 1,
+  "smoke_exit_code": 0,
+  "smoke_log_sha256": "8f9fa193a21dadfb09ded3e070658032879b31b8b7c9012e7d12bfe854787214"
+}
