@@ -3,7 +3,6 @@
 **/__pycache__/
 **/*.pyc
 .env
-.codex-gitconfig
 .env.*
 !.env.example
 **/.terraform/

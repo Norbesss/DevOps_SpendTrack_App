@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <coverage line-rate="0.7903" branch-rate="0.84" version="1.9" timestamp="1796950640" lines-covered="49" lines-valid="62" branches-covered="42" branches-valid="50">
   <sources>
-    <source>C:\Users\Gamer\source\repos\DevOps Project\src\</source>
+    <source>C:\Users\local-user\source\repos\DevOps Project\src\</source>
   </sources>
   <packages>
     <package name="SpendTrack.Application" line-rate="0.9512" branch-rate="0.84" complexity="52">
