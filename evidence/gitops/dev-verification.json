@@ -1,5 +1,5 @@
 {
-  "verified_at_utc": "2026-12-12T11:50:02.727222+00:00",
+  "verified_at_utc": "2026-12-12T12:00:13.110348+00:00",
   "context": "kind-spendtrack",
   "namespace": "spendtrack-dev",
   "digest": "sha256:72e9bacacd407aac8817c8b971f372d09df8d87c2fa74fbd2905071d7dadb2bd",
@@ -12,11 +12,11 @@
   "argocd_sync": "Synced",
   "argocd_health": "Healthy",
   "source_revisions": [
-    "7411485cacd9bb336186afd4aff7143c3d943309",
-    "7411485cacd9bb336186afd4aff7143c3d943309"
+    "f34f239c55a7cafffb1eace1a7c7b00f3ec619cd",
+    "f34f239c55a7cafffb1eace1a7c7b00f3ec619cd"
   ],
   "desired_replicas": 1,
   "ready_replicas": 1,
   "smoke_exit_code": 0,
-  "smoke_log_sha256": "8f9fa193a21dadfb09ded3e070658032879b31b8b7c9012e7d12bfe854787214"
+  "smoke_log_sha256": "1bf02e64ad949e3f6370bdaafbce0d616d0887b1713b730bf1a2198eedcc315a"
 }
