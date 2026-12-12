@@ -1,4 +1,4 @@
 image:
   repository: ghcr.io/norbesss/spendtrack
   tag: v1.0.0
-  digest: "sha256:72e9bacacd407aac8817c8b971f372d09df8d87c2fa74fbd2905071d7dadb2bd"
+  digest: "sha256:dac40ef81192a1a7b1abb53745a3408b517ee247312fff3d70f9fc3cdab98492"
