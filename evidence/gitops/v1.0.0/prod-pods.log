@@ -1,0 +1,6 @@
+NAME                                READY   STATUS      RESTARTS      AGE
+spendtrack-api-c7cd4cdb4-7gdlk      1/1     Running     0             117s
+spendtrack-api-c7cd4cdb4-nt9ll      1/1     Running     0             2m8s
+spendtrack-db-0                     1/1     Running     3 (51m ago)   26h
+spendtrack-migrate-48147b85-zdqzz   0/1     Completed   0             2m15s
+spendtrack-migrate-582a237f-jwwsx   0/1     Completed   0             26h
