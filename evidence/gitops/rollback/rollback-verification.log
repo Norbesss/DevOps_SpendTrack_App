@@ -1,0 +1,8 @@
+PASS: v1.1.0 -> v1.0.0 -> v1.1.0
+PASS: Runtime commits match releases
+PASS: Transaction preserved in all three states
+PASS: Argo CD Synced and Healthy
+PASS: PROD replicas 2/2 Ready
+PASS: Both pods run the expected image digest
+PASS: Budget endpoint restored
+PASS: Budget calculation correct

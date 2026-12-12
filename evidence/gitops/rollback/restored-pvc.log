@@ -1,0 +1,2 @@
+NAME                   STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+data-spendtrack-db-0   Bound    pvc-56f6dcd1-9d7f-44cb-a463-07ba72610df7   1Gi        RWO            standard       <unset>                 28h

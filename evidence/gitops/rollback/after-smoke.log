@@ -1,0 +1,4 @@
+UC-01 smoke passed; id=0067d7f4-a5a4-4645-8fda-ab19d053714f
+UC-02 and UC-03 smoke passed; batch=25668738-3def-4883-be47-d09fa16fda36
+UC-04 smoke passed; invalid row atomic and corrected import accepted
+EXIT_CODE=0
