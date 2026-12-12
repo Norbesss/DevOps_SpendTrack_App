@@ -1,0 +1,149 @@
+{
+    "apiVersion": "batch/v1",
+    "kind": "Job",
+    "metadata": {
+        "annotations": {
+            "argocd.argoproj.io/sync-wave": "1",
+            "argocd.argoproj.io/tracking-id": "spendtrack-prod:batch/Job:spendtrack-prod/spendtrack-migrate-48147b85",
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"batch/v1\",\"kind\":\"Job\",\"metadata\":{\"annotations\":{\"argocd.argoproj.io/sync-wave\":\"1\",\"argocd.argoproj.io/tracking-id\":\"spendtrack-prod:batch/Job:spendtrack-prod/spendtrack-migrate-48147b85\"},\"name\":\"spendtrack-migrate-48147b85\",\"namespace\":\"spendtrack-prod\"},\"spec\":{\"activeDeadlineSeconds\":180,\"backoffLimit\":3,\"template\":{\"spec\":{\"containers\":[{\"args\":[\"--migrate\"],\"env\":[{\"name\":\"SpendTrack__DbPassword\",\"valueFrom\":{\"secretKeyRef\":{\"key\":\"password\",\"name\":\"spendtrack-db\"}}}],\"envFrom\":[{\"configMapRef\":{\"name\":\"spendtrack-config\"}}],\"image\":\"ghcr.io/norbesss/spendtrack@sha256:72e9bacacd407aac8817c8b971f372d09df8d87c2fa74fbd2905071d7dadb2bd\",\"imagePullPolicy\":\"IfNotPresent\",\"name\":\"migrate\",\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"50m\",\"memory\":\"128Mi\"}}}],\"initContainers\":[{\"command\":[\"sh\",\"-ec\",\"attempt=0\\nwhile [ \\\"$attempt\\\" -lt 60 ]; do\\n  if pg_isready -h spendtrack-db -p 5432 -U spendtrack -d spendtrack \\u003e/dev/null 2\\u003e\\u00261; then\\n    exit 0\\n  fi\\n  attempt=$((attempt + 1))\\n  sleep 2\\ndone\\necho 'PostgreSQL was not ready within 120 seconds' \\u003e\\u00262\\nexit 1\\n\"],\"image\":\"postgres:17.2-alpine\",\"name\":\"wait-for-db\",\"resources\":{\"limits\":{\"cpu\":\"500m\",\"memory\":\"512Mi\"},\"requests\":{\"cpu\":\"50m\",\"memory\":\"128Mi\"}}}],\"restartPolicy\":\"OnFailure\",\"securityContext\":{\"runAsNonRoot\":true,\"runAsUser\":1654}}}}}\n"
+        },
+        "creationTimestamp": "2026-12-12T12:09:42Z",
+        "generation": 1,
+        "labels": {
+            "batch.kubernetes.io/controller-uid": "e1c36bd4-cc96-41d8-96be-d6f9aef62dc0",
+            "batch.kubernetes.io/job-name": "spendtrack-migrate-48147b85",
+            "controller-uid": "e1c36bd4-cc96-41d8-96be-d6f9aef62dc0",
+            "job-name": "spendtrack-migrate-48147b85"
+        },
+        "name": "spendtrack-migrate-48147b85",
+        "namespace": "spendtrack-prod",
+        "resourceVersion": "29682",
+        "uid": "e1c36bd4-cc96-41d8-96be-d6f9aef62dc0"
+    },
+    "spec": {
+        "activeDeadlineSeconds": 180,
+        "backoffLimit": 3,
+        "completionMode": "NonIndexed",
+        "completions": 1,
+        "manualSelector": false,
+        "parallelism": 1,
+        "podReplacementPolicy": "TerminatingOrFailed",
+        "selector": {
+            "matchLabels": {
+                "batch.kubernetes.io/controller-uid": "e1c36bd4-cc96-41d8-96be-d6f9aef62dc0"
+            }
+        },
+        "suspend": false,
+        "template": {
+            "metadata": {
+                "creationTimestamp": null,
+                "labels": {
+                    "batch.kubernetes.io/controller-uid": "e1c36bd4-cc96-41d8-96be-d6f9aef62dc0",
+                    "batch.kubernetes.io/job-name": "spendtrack-migrate-48147b85",
+                    "controller-uid": "e1c36bd4-cc96-41d8-96be-d6f9aef62dc0",
+                    "job-name": "spendtrack-migrate-48147b85"
+                }
+            },
+            "spec": {
+                "containers": [
+                    {
+                        "args": [
+                            "--migrate"
+                        ],
+                        "env": [
+                            {
+                                "name": "SpendTrack__DbPassword",
+                                "valueFrom": {
+                                    "secretKeyRef": {
+                                        "key": "password",
+                                        "name": "spendtrack-db"
+                                    }
+                                }
+                            }
+                        ],
+                        "envFrom": [
+                            {
+                                "configMapRef": {
+                                    "name": "spendtrack-config"
+                                }
+                            }
+                        ],
+                        "image": "ghcr.io/norbesss/spendtrack@sha256:72e9bacacd407aac8817c8b971f372d09df8d87c2fa74fbd2905071d7dadb2bd",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "migrate",
+                        "resources": {
+                            "limits": {
+                                "cpu": "500m",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "50m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File"
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "initContainers": [
+                    {
+                        "command": [
+                            "sh",
+                            "-ec",
+                            "attempt=0\nwhile [ \"$attempt\" -lt 60 ]; do\n  if pg_isready -h spendtrack-db -p 5432 -U spendtrack -d spendtrack \u003e/dev/null 2\u003e\u00261; then\n    exit 0\n  fi\n  attempt=$((attempt + 1))\n  sleep 2\ndone\necho 'PostgreSQL was not ready within 120 seconds' \u003e\u00262\nexit 1\n"
+                        ],
+                        "image": "postgres:17.2-alpine",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "wait-for-db",
+                        "resources": {
+                            "limits": {
+                                "cpu": "500m",
+                                "memory": "512Mi"
+                            },
+                            "requests": {
+                                "cpu": "50m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File"
+                    }
+                ],
+                "restartPolicy": "OnFailure",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "runAsNonRoot": true,
+                    "runAsUser": 1654
+                },
+                "terminationGracePeriodSeconds": 30
+            }
+        }
+    },
+    "status": {
+        "completionTime": "2026-12-12T12:09:49Z",
+        "conditions": [
+            {
+                "lastProbeTime": "2026-12-12T12:09:49Z",
+                "lastTransitionTime": "2026-12-12T12:09:49Z",
+                "message": "Reached expected number of succeeded pods",
+                "reason": "CompletionsReached",
+                "status": "True",
+                "type": "SuccessCriteriaMet"
+            },
+            {
+                "lastProbeTime": "2026-12-12T12:09:49Z",
+                "lastTransitionTime": "2026-12-12T12:09:49Z",
+                "message": "Reached expected number of succeeded pods",
+                "reason": "CompletionsReached",
+                "status": "True",
+                "type": "Complete"
+            }
+        ],
+        "ready": 0,
+        "startTime": "2026-12-12T12:09:42Z",
+        "succeeded": 1,
+        "terminating": 0,
+        "uncountedTerminatedPods": {}
+    }
+}

@@ -1,0 +1,6 @@
+NAME                                READY   STATUS      RESTARTS       AGE     IP            NODE                       NOMINATED NODE   READINESS GATES
+spendtrack-api-666469cb99-6fnbz     1/1     Running     0              9m44s   10.244.0.25   spendtrack-control-plane   <none>           <none>
+spendtrack-api-666469cb99-jpwfj     1/1     Running     0              9m34s   10.244.0.26   spendtrack-control-plane   <none>           <none>
+spendtrack-db-0                     1/1     Running     3 (143m ago)   28h     10.244.0.9    spendtrack-control-plane   <none>           <none>
+spendtrack-migrate-0cb58e0a-d2n6q   0/1     Completed   0              9m51s   10.244.0.24   spendtrack-control-plane   <none>           <none>
+spendtrack-migrate-582a237f-jwwsx   0/1     Completed   0              27h     <none>        spendtrack-control-plane   <none>           <none>

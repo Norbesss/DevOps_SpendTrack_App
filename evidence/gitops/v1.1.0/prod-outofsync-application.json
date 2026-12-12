@@ -1,0 +1,389 @@
+{
+    "apiVersion": "argoproj.io/v1alpha1",
+    "kind": "Application",
+    "metadata": {
+        "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"argoproj.io/v1alpha1\",\"kind\":\"Application\",\"metadata\":{\"annotations\":{},\"name\":\"spendtrack-prod\",\"namespace\":\"argocd\"},\"spec\":{\"destination\":{\"namespace\":\"spendtrack-prod\",\"server\":\"https://kubernetes.default.svc\"},\"project\":\"default\",\"sources\":[{\"helm\":{\"valueFiles\":[\"values-prod.yaml\",\"$values/deploy/gitops/prod/values.yaml\"]},\"path\":\"deploy/helm/spendtrack\",\"repoURL\":\"https://github.com/Norbesss/DevOps_SpendTrack_App.git\",\"targetRevision\":\"main\"},{\"ref\":\"values\",\"repoURL\":\"https://github.com/Norbesss/DevOps_SpendTrack_App.git\",\"targetRevision\":\"main\"}],\"syncPolicy\":{\"automated\":{\"prune\":false,\"selfHeal\":true},\"syncOptions\":[\"CreateNamespace=false\"]}}}\n"
+        },
+        "creationTimestamp": "2026-12-12T12:09:39Z",
+        "generation": 58,
+        "name": "spendtrack-prod",
+        "namespace": "argocd",
+        "resourceVersion": "37250",
+        "uid": "36cd03f9-34e7-4e8e-b152-14ab944475fb"
+    },
+    "spec": {
+        "destination": {
+            "namespace": "spendtrack-prod",
+            "server": "https://kubernetes.default.svc"
+        },
+        "project": "default",
+        "sources": [
+            {
+                "helm": {
+                    "valueFiles": [
+                        "values-prod.yaml",
+                        "$values/deploy/gitops/prod/values.yaml"
+                    ]
+                },
+                "path": "deploy/helm/spendtrack",
+                "repoURL": "https://github.com/Norbesss/DevOps_SpendTrack_App.git",
+                "targetRevision": "main"
+            },
+            {
+                "ref": "values",
+                "repoURL": "https://github.com/Norbesss/DevOps_SpendTrack_App.git",
+                "targetRevision": "main"
+            }
+        ],
+        "syncPolicy": {
+            "automated": {
+                "selfHeal": true
+            },
+            "syncOptions": [
+                "CreateNamespace=false"
+            ]
+        }
+    },
+    "status": {
+        "controllerNamespace": "argocd",
+        "health": {
+            "lastTransitionTime": "2026-12-12T13:34:24Z",
+            "status": "Healthy"
+        },
+        "history": [
+            {
+                "deployStartedAt": "2026-12-12T12:09:40Z",
+                "deployedAt": "2026-12-12T12:09:49Z",
+                "id": 0,
+                "initiatedBy": {
+                    "automated": true
+                },
+                "revisions": [
+                    "2db5835640e17f0d41577d5c3fed4976f2dde15d",
+                    "2db5835640e17f0d41577d5c3fed4976f2dde15d"
+                ],
+                "source": {
+                    "repoURL": ""
+                },
+                "sources": [
+                    {
+                        "helm": {
+                            "valueFiles": [
+                                "values-prod.yaml",
+                                "$values/deploy/gitops/prod/values.yaml"
+                            ]
+                        },
+                        "path": "deploy/helm/spendtrack",
+                        "repoURL": "https://github.com/Norbesss/DevOps_SpendTrack_App.git",
+                        "targetRevision": "main"
+                    },
+                    {
+                        "ref": "values",
+                        "repoURL": "https://github.com/Norbesss/DevOps_SpendTrack_App.git",
+                        "targetRevision": "main"
+                    }
+                ]
+            },
+            {
+                "deployStartedAt": "2026-12-12T13:33:54Z",
+                "deployedAt": "2026-12-12T13:34:03Z",
+                "id": 1,
+                "initiatedBy": {
+                    "automated": true
+                },
+                "revisions": [
+                    "55fe8922650e232c28667cebc2068cf6de108575",
+                    "55fe8922650e232c28667cebc2068cf6de108575"
+                ],
+                "source": {
+                    "repoURL": ""
+                },
+                "sources": [
+                    {
+                        "helm": {
+                            "valueFiles": [
+                                "values-prod.yaml",
+                                "$values/deploy/gitops/prod/values.yaml"
+                            ]
+                        },
+                        "path": "deploy/helm/spendtrack",
+                        "repoURL": "https://github.com/Norbesss/DevOps_SpendTrack_App.git",
+                        "targetRevision": "main"
+                    },
+                    {
+                        "ref": "values",
+                        "repoURL": "https://github.com/Norbesss/DevOps_SpendTrack_App.git",
+                        "targetRevision": "main"
+                    }
+                ]
+            }
+        ],
+        "operationState": {
+            "finishedAt": "2026-12-12T13:34:03Z",
+            "message": "successfully synced (all tasks run)",
+            "operation": {
+                "initiatedBy": {
+                    "automated": true
+                },
+                "retry": {
+                    "limit": 5
+                },
+                "sync": {
+                    "revisions": [
+                        "55fe8922650e232c28667cebc2068cf6de108575",
+                        "55fe8922650e232c28667cebc2068cf6de108575"
+                    ],
+                    "sources": [
+                        {
+                            "helm": {
+                                "valueFiles": [
+                                    "values-prod.yaml",
+                                    "$values/deploy/gitops/prod/values.yaml"
+                                ]
+                            },
+                            "path": "deploy/helm/spendtrack",
+                            "repoURL": "https://github.com/Norbesss/DevOps_SpendTrack_App.git",
+                            "targetRevision": "main"
+                        },
+                        {
+                            "ref": "values",
+                            "repoURL": "https://github.com/Norbesss/DevOps_SpendTrack_App.git",
+                            "targetRevision": "main"
+                        }
+                    ],
+                    "syncOptions": [
+                        "CreateNamespace=false"
+                    ]
+                }
+            },
+            "phase": "Succeeded",
+            "startedAt": "2026-12-12T13:33:54Z",
+            "syncResult": {
+                "resources": [
+                    {
+                        "group": "",
+                        "hookPhase": "Succeeded",
+                        "kind": "ConfigMap",
+                        "message": "configmap/spendtrack-config unchanged",
+                        "name": "spendtrack-config",
+                        "namespace": "spendtrack-prod",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "",
+                        "hookPhase": "Succeeded",
+                        "kind": "Service",
+                        "message": "service/spendtrack-api unchanged",
+                        "name": "spendtrack-api",
+                        "namespace": "spendtrack-prod",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "",
+                        "hookPhase": "Succeeded",
+                        "kind": "Service",
+                        "message": "service/spendtrack-db unchanged",
+                        "name": "spendtrack-db",
+                        "namespace": "spendtrack-prod",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "apps",
+                        "hookPhase": "Succeeded",
+                        "images": [
+                            "postgres:17.2-alpine"
+                        ],
+                        "kind": "StatefulSet",
+                        "message": "partitioned roll out complete: 1 new pods have been updated...",
+                        "name": "spendtrack-db",
+                        "namespace": "spendtrack-prod",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "batch",
+                        "hookPhase": "Succeeded",
+                        "images": [
+                            "ghcr.io/norbesss/spendtrack@sha256:72e9bacacd407aac8817c8b971f372d09df8d87c2fa74fbd2905071d7dadb2bd"
+                        ],
+                        "kind": "Job",
+                        "message": "ignored (requires pruning)",
+                        "name": "spendtrack-migrate-48147b85",
+                        "namespace": "spendtrack-prod",
+                        "status": "PruneSkipped",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "batch",
+                        "hookPhase": "Succeeded",
+                        "images": [
+                            "ghcr.io/norbesss/spendtrack@sha256:dac40ef81192a1a7b1abb53745a3408b517ee247312fff3d70f9fc3cdab98492"
+                        ],
+                        "kind": "Job",
+                        "message": "Reached expected number of succeeded pods",
+                        "name": "spendtrack-migrate-0cb58e0a",
+                        "namespace": "spendtrack-prod",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    },
+                    {
+                        "group": "apps",
+                        "hookPhase": "Running",
+                        "images": [
+                            "ghcr.io/norbesss/spendtrack@sha256:dac40ef81192a1a7b1abb53745a3408b517ee247312fff3d70f9fc3cdab98492"
+                        ],
+                        "kind": "Deployment",
+                        "message": "deployment.apps/spendtrack-api configured",
+                        "name": "spendtrack-api",
+                        "namespace": "spendtrack-prod",
+                        "status": "Synced",
+                        "syncPhase": "Sync",
+                        "version": "v1"
+                    }
+                ],
+                "revision": "",
+                "revisions": [
+                    "55fe8922650e232c28667cebc2068cf6de108575",
+                    "55fe8922650e232c28667cebc2068cf6de108575"
+                ],
+                "source": {
+                    "repoURL": ""
+                },
+                "sources": [
+                    {
+                        "helm": {
+                            "valueFiles": [
+                                "values-prod.yaml",
+                                "$values/deploy/gitops/prod/values.yaml"
+                            ]
+                        },
+                        "path": "deploy/helm/spendtrack",
+                        "repoURL": "https://github.com/Norbesss/DevOps_SpendTrack_App.git",
+                        "targetRevision": "main"
+                    },
+                    {
+                        "ref": "values",
+                        "repoURL": "https://github.com/Norbesss/DevOps_SpendTrack_App.git",
+                        "targetRevision": "main"
+                    }
+                ]
+            }
+        },
+        "reconciledAt": "2026-12-12T13:42:06Z",
+        "resourceHealthSource": "appTree",
+        "resources": [
+            {
+                "kind": "ConfigMap",
+                "name": "spendtrack-config",
+                "namespace": "spendtrack-prod",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "kind": "Service",
+                "name": "spendtrack-api",
+                "namespace": "spendtrack-prod",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "kind": "Service",
+                "name": "spendtrack-db",
+                "namespace": "spendtrack-prod",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "apps",
+                "kind": "Deployment",
+                "name": "spendtrack-api",
+                "namespace": "spendtrack-prod",
+                "status": "Synced",
+                "syncWave": 2,
+                "version": "v1"
+            },
+            {
+                "group": "apps",
+                "kind": "StatefulSet",
+                "name": "spendtrack-db",
+                "namespace": "spendtrack-prod",
+                "status": "Synced",
+                "version": "v1"
+            },
+            {
+                "group": "batch",
+                "kind": "Job",
+                "name": "spendtrack-migrate-0cb58e0a",
+                "namespace": "spendtrack-prod",
+                "status": "Synced",
+                "syncWave": 1,
+                "version": "v1"
+            },
+            {
+                "group": "batch",
+                "kind": "Job",
+                "name": "spendtrack-migrate-48147b85",
+                "namespace": "spendtrack-prod",
+                "requiresPruning": true,
+                "status": "OutOfSync",
+                "version": "v1"
+            }
+        ],
+        "sourceHydrator": {},
+        "sourceTypes": [
+            "Helm",
+            ""
+        ],
+        "summary": {
+            "images": [
+                "ghcr.io/norbesss/spendtrack@sha256:72e9bacacd407aac8817c8b971f372d09df8d87c2fa74fbd2905071d7dadb2bd",
+                "ghcr.io/norbesss/spendtrack@sha256:dac40ef81192a1a7b1abb53745a3408b517ee247312fff3d70f9fc3cdab98492",
+                "postgres:17.2-alpine"
+            ]
+        },
+        "sync": {
+            "comparedTo": {
+                "destination": {
+                    "namespace": "spendtrack-prod",
+                    "server": "https://kubernetes.default.svc"
+                },
+                "source": {
+                    "repoURL": ""
+                },
+                "sources": [
+                    {
+                        "helm": {
+                            "valueFiles": [
+                                "values-prod.yaml",
+                                "$values/deploy/gitops/prod/values.yaml"
+                            ]
+                        },
+                        "path": "deploy/helm/spendtrack",
+                        "repoURL": "https://github.com/Norbesss/DevOps_SpendTrack_App.git",
+                        "targetRevision": "main"
+                    },
+                    {
+                        "ref": "values",
+                        "repoURL": "https://github.com/Norbesss/DevOps_SpendTrack_App.git",
+                        "targetRevision": "main"
+                    }
+                ]
+            },
+            "revisions": [
+                "55fe8922650e232c28667cebc2068cf6de108575",
+                "55fe8922650e232c28667cebc2068cf6de108575"
+            ],
+            "status": "OutOfSync"
+        }
+    }
+}
